@@ -1,0 +1,9 @@
+.work/
+.next/
+out/
+node_modules/
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+public/stories/

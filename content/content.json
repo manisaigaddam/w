@@ -1,0 +1,922 @@
+{
+  "site": {
+    "brand": "Heal2Fit with Dietitian Pavani",
+    "shortName": "Heal2Fit",
+    "founder": "Dietitian Pavani",
+    "positioning": "Clinical dietitians who plan your weight-loss and hormone-health journey around the food you already cook. No supplements, no crash diets, fully online.",
+    "phones": [
+      "7207325566",
+      "7207375566"
+    ],
+    "phonesE164": [
+      "+917207325566",
+      "+917207375566"
+    ],
+    "whatsapp": {
+      "number": "917207325566",
+      "note": "Use this one number for every WhatsApp button so chats and clicks land in one place. The other number is for calls only."
+    },
+    "email": "connectwithdtpavani@gmail.com",
+    "instagram": "dietitian_pavani",
+    "location": "Hyderabad, Telangana",
+    "locationRule": "Show only 'Hyderabad, Telangana'. No street address. Do not mention renovation.",
+    "hours": {
+      "days": "Monday to Saturday",
+      "open": "09:00",
+      "close": "17:30",
+      "tz": "Asia/Kolkata",
+      "label": "Monday to Saturday, 9:00 am to 5:30 pm IST",
+      "closedDay": "Sunday"
+    },
+    "languages": [
+      "English (default)",
+      "Telugu",
+      "Hindi"
+    ],
+    "callbackPromise": "Free 10–15 minute consultation. We call back within 2 hours during office hours (Monday to Saturday, 9:00 am to 5:30 pm IST). Messages outside office hours get a call the next working day.",
+    "statusChip": {
+      "open": "Open today until 5:30 pm IST · callback within 2 hours",
+      "closed": "We're closed now · we'll call you the next working day"
+    },
+    "refundLine": "Payments are non-refundable once made. That is why your first consultation is free: ask us everything first.",
+    "doctorLine": "We work alongside your doctor. Medicines and treatment decisions stay with your doctor, and we follow the plan your doctor has prescribed. Nutrition supports your results.",
+    "resultsLine": "Results vary from person to person.",
+    "trustStrip": [
+      "15+ years of clinical experience",
+      "Clinical dietitians",
+      "100% online",
+      "Free first consultation"
+    ],
+    "ribbon": [
+      "No supplements",
+      "Home-cooked food",
+      "Clinical dietitians",
+      "Daily yoga and workouts",
+      "100% online",
+      "Free first consultation"
+    ],
+    "includedInEveryProgram": [
+      "A personalised, kitchen-based diet plan",
+      "Daily yoga and workout guidance, live on Zoom or recorded",
+      "Food-photo review by your dietitian",
+      "A diet plan update after your weekly measurements (Pregnancy Care: every 15 days)",
+      "Continuous support by video and WhatsApp during your program, based on team availability"
+    ],
+    "howItWorksShort": [
+      {
+        "t": "Free consultation",
+        "d": "Tell us your goal. We call within 2 hours in office hours."
+      },
+      {
+        "t": "Join and get started",
+        "d": "Welcome email, info document and a welcome call."
+      },
+      {
+        "t": "Your personal plan",
+        "d": "First video consultation, then your diet plan explained on a call."
+      },
+      {
+        "t": "Daily support, weekly updates",
+        "d": "Food photos, yoga and workouts, WhatsApp. Plan updates every week."
+      }
+    ],
+    "eatMoveTrack": [
+      {
+        "n": "01",
+        "t": "Eat",
+        "d": "A personal diet built around your own kitchen. No supplements, no pills."
+      },
+      {
+        "n": "02",
+        "t": "Move",
+        "d": "Daily yoga and workout guidance, live or recorded, done at home."
+      },
+      {
+        "n": "03",
+        "t": "Track",
+        "d": "Food photos reviewed. Your plan updates after your weekly measurements."
+      }
+    ],
+    "numbers": [
+      {
+        "value": "8–12 kg",
+        "label": "typical in our 3-month weight-loss program. Results vary.",
+        "countUp": false
+      },
+      {
+        "value": 15,
+        "suffix": "+",
+        "label": "years of clinical experience",
+        "countUp": true
+      },
+      {
+        "value": 3,
+        "label": "months in every standard program",
+        "countUp": true
+      },
+      {
+        "value": "No pills",
+        "label": "no supplements, no crash diets",
+        "countUp": false
+      }
+    ],
+    "pendingPlaceholders": [
+      "Clients served (verified figure)",
+      "Success rate or guarantee wording (do not publish until client provides evidence and exact wording)",
+      "Certificates (images and names)",
+      "Founded year",
+      "Social links",
+      "Google Form link",
+      "Pavani and team photos",
+      "Reviews and transformations with written consent",
+      "Aravind's years of experience",
+      "Live session timings public or not"
+    ]
+  },
+  "navigation": {
+    "header": [
+      "Home",
+      "Programs (dropdown: the six programs)",
+      "About",
+      "FAQ",
+      "Contact"
+    ],
+    "headerCta": "Free Consultation",
+    "footer": [
+      "Programs",
+      "About",
+      "FAQ",
+      "Contact",
+      "How it works (links to Home section)",
+      "Reviews (links to Home section)",
+      "Privacy",
+      "Terms and refund policy"
+    ]
+  },
+  "programs": [
+    {
+      "slug": "weight-loss",
+      "name": "Weight Loss Challenge",
+      "descriptor": "90 Days and 45 Days Weight Loss Challenge",
+      "duration": "45 or 90 days",
+      "icon": "wl",
+      "cardLine": "Lose weight in a way you can keep.",
+      "hero": {
+        "h1": "Lose weight the way you can keep it.",
+        "sub": "A personal diet from your own kitchen, with daily yoga and workouts at home. No supplements. No crash diets."
+      },
+      "whoItsFor": [
+        "Women and men who want to lose weight in a way they can keep",
+        "People who lost weight on crash diets and regained it",
+        "Busy people who cook at home and want a plan that fits",
+        "People with PCOD, thyroid or diabetes who also want to lose weight (tell us first so we pick the right program)"
+      ],
+      "whatYouGet": [
+        "Personal diet plan from your calories, preferences and lifestyle",
+        "Portion control and balanced meals using regular home food",
+        "Home yoga and workouts, live on Zoom or recorded",
+        "Regular weight and inch tracking",
+        "Dietitian help if your weight stalls",
+        "Easy recipes and grocery lists"
+      ],
+      "expectOverTime": {
+        "status": "DRAFT, needs Pavani approval",
+        "steps": [
+          {
+            "label": "Week 1",
+            "text": "Measurements taken, plan explained, groceries sorted. You start food photos and sessions."
+          },
+          {
+            "label": "Month 1",
+            "text": "First visible movement in weight and inches. Typical pace is 2–4 kg a month."
+          },
+          {
+            "label": "1.5 months",
+            "text": "Weekly updates keep progress going. Portions and choices feel natural."
+          },
+          {
+            "label": "2 months",
+            "text": "Clearer inch loss, better energy, clothes fit differently."
+          },
+          {
+            "label": "3 months",
+            "text": "Typical total of 8–12 kg, with habits you can continue."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "Is the plan personalised?",
+          "a": "Yes, by age, health condition if any, lifestyle, food preference and goal."
+        },
+        {
+          "q": "What kind of diet is it?",
+          "a": "A balanced diet using regular home food. No keto, no crash diets, no pills."
+        },
+        {
+          "q": "How is my progress checked?",
+          "a": "Weekly, through weight, inch loss and your food photos. Your plan updates each week."
+        },
+        {
+          "q": "How much weight can I lose?",
+          "a": "Typically 8–12 kg over 3 months, or about 2–4 kg a month, depending on body type, consistency and health background. Results vary."
+        },
+        {
+          "q": "Can I join with diabetes, thyroid or PCOD?",
+          "a": "Yes. Tell us at the first consultation so your plan fits your condition and your doctor's advice. We may suggest our condition program instead."
+        },
+        {
+          "q": "Do I need a gym?",
+          "a": "No. Workouts are designed for home."
+        },
+        {
+          "q": "Do you give refunds?",
+          "a": "Payments are non-refundable once made. That is why your first consultation is free."
+        },
+        {
+          "q": "What does it cost?",
+          "a": "Fees are fixed, with no hidden charges, and shared on your free call."
+        }
+      ],
+      "whatsappMessage": "Hi Heal2Fit, I'd like to know more about the Weight Loss Challenge (45 / 90 days).",
+      "seo": {
+        "title": "Weight Loss Challenge (45 and 90 Days) | Heal2Fit",
+        "description": "Personalised, kitchen-based weight loss with clinical dietitians. Daily yoga and workouts, weekly plan updates, 100% online."
+      },
+      "variants": [
+        {
+          "id": "90",
+          "label": "90 days",
+          "best": "A complete, lasting change",
+          "typicalResult": "8–12 kg in 3 months (results vary)",
+          "expect": "as expectOverTime"
+        },
+        {
+          "id": "45",
+          "label": "45 days",
+          "best": "A focused start with visible changes in about six weeks",
+          "typicalResult": "[PENDING: client to approve any 45-day figure]",
+          "expect": [
+            {
+              "label": "Weeks 1–2",
+              "text": "Settle into your plan, sessions and food photos."
+            },
+            {
+              "label": "Weeks 3–4",
+              "text": "First clear changes in weight and inches."
+            },
+            {
+              "label": "Weeks 5–6",
+              "text": "Visible results and a plan to continue."
+            }
+          ]
+        }
+      ],
+      "showTransformations": true
+    },
+    {
+      "slug": "pcod-pcos",
+      "name": "Rebalance Her",
+      "descriptor": "PCOD/PCOS Wellness Journey",
+      "duration": "3 months",
+      "icon": "pc",
+      "cardLine": "PCOD/PCOS · support for periods, hormones and weight.",
+      "hero": {
+        "h1": "Rebalance your hormones with food, movement and the right support.",
+        "sub": "A personal plan for PCOD and PCOS. Periods, weight, skin and hair, handled together. Without supplements or pills."
+      },
+      "whoItsFor": [
+        "Women and girls of any age, including teenagers",
+        "Irregular periods or hormonal imbalance",
+        "Weight gain with PCOD/PCOS",
+        "Fertility concerns related to PCOD/PCOS",
+        "Cysts, fibroids, heavy or light bleeding, endometriosis or a bulky uterus (we work alongside your gynaecologist's advice)"
+      ],
+      "whatYouGet": [
+        "Personalised nutrition to support hormonal health and insulin sensitivity",
+        "Guidance for weight and metabolic health",
+        "Nutrition support for regular cycles",
+        "Food recommendations for symptoms such as acne, hair fall and facial hair",
+        "Low-impact workouts and yoga, with breathing and stress-management guidance",
+        "Plans adjusted for lean PCOD versus weight-related PCOD",
+        "Regular tracking and dietitian support"
+      ],
+      "expectOverTime": {
+        "status": "DRAFT, needs Pavani approval",
+        "steps": [
+          {
+            "label": "Week 1",
+            "text": "Your plan and cycle history are reviewed; you start food photos and gentle movement."
+          },
+          {
+            "label": "Month 1",
+            "text": "Cravings and energy settle with steadier meals."
+          },
+          {
+            "label": "1.5 months",
+            "text": "Weekly updates focus on insulin-friendly eating and sleep and stress habits."
+          },
+          {
+            "label": "2 months",
+            "text": "Many women start noticing changes in weight, skin or cycle pattern."
+          },
+          {
+            "label": "3 months",
+            "text": "A clearer picture of cycle regularity and weight, with a long-term eating plan. Results vary."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "Is it suitable for beginners and people with weight issues?",
+          "a": "Yes. Workouts are low-impact and scaled to you."
+        },
+        {
+          "q": "How do you measure progress?",
+          "a": "Through your cycles, symptoms (acne, hair fall, weight change) and, where your doctor has ordered them, your reports."
+        },
+        {
+          "q": "Is lean PCOD different from weight-related PCOD?",
+          "a": "Yes. For weight-related PCOD we focus on insulin sensitivity and strength. For lean PCOD we focus on hormone and nutrient balance."
+        },
+        {
+          "q": "Can teenagers join?",
+          "a": "Yes. We work with the family."
+        },
+        {
+          "q": "Does it help with sleep and stress?",
+          "a": "Yes. Yoga, breathing and sleep habits are part of the plan."
+        },
+        {
+          "q": "Can I do this alongside my doctor's treatment?",
+          "a": "Yes. We follow your doctor's treatment and prescriptions."
+        }
+      ],
+      "whatsappMessage": "Hi Heal2Fit, I'd like to know more about the Rebalance Her PCOD/PCOS program.",
+      "seo": {
+        "title": "Rebalance Her: PCOD/PCOS Nutrition Program | Heal2Fit",
+        "description": "Personalised PCOD/PCOS nutrition, yoga and lifestyle support with clinical dietitians. 3 months, 100% online."
+      }
+    },
+    {
+      "slug": "thyroid",
+      "name": "ThyroVive",
+      "descriptor": "Thyroid Nutrition Program",
+      "duration": "3 months",
+      "icon": "th",
+      "cardLine": "Thyroid · nutrition for hypo and hyperthyroid.",
+      "hero": {
+        "h1": "Support your thyroid. Get your energy back.",
+        "sub": "A personal nutrition and lifestyle plan for hypothyroid and hyperthyroid, built on food from your own kitchen."
+      },
+      "whoItsFor": [
+        "Women and men with hypothyroidism, hyperthyroidism or Hashimoto's",
+        "People with tiredness, weight changes, hair fall or irregular cycles linked to thyroid"
+      ],
+      "whatYouGet": [
+        "Personalised plan for your thyroid condition",
+        "Guidance on key nutrients such as iodine, selenium and iron",
+        "Food timing guidance around your thyroid medicine",
+        "Weight and metabolism support",
+        "Lifestyle, yoga and workout guidance",
+        "Regular review of your lab reports (TSH, T3, T4) when you share them"
+      ],
+      "expectOverTime": {
+        "status": "DRAFT, needs Pavani approval",
+        "steps": [
+          {
+            "label": "Week 1",
+            "text": "Reports reviewed, medicine timings noted, plan starts."
+          },
+          {
+            "label": "Month 1",
+            "text": "Steadier meals; energy and digestion start to settle."
+          },
+          {
+            "label": "1.5 months",
+            "text": "Plan adjusts to your latest measurements and how you feel."
+          },
+          {
+            "label": "2 months",
+            "text": "Changes in energy, weight and hair fall may become noticeable."
+          },
+          {
+            "label": "3 months",
+            "text": "Better metabolism and weight balance for many people, and a plan to continue. Results vary."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "Which thyroid conditions is it for?",
+          "a": "Hypothyroid, hyperthyroid, Hashimoto's and general thyroid imbalance."
+        },
+        {
+          "q": "Do I keep taking my medicine?",
+          "a": "Yes. Continue your thyroid medicine unless your doctor advises a change."
+        },
+        {
+          "q": "Is it personalised?",
+          "a": "Yes, by condition, lifestyle and preferences."
+        },
+        {
+          "q": "Do you check my reports?",
+          "a": "Yes. Share your TSH, T3 and T4 results and we review them as part of your plan."
+        },
+        {
+          "q": "What can I expect in 90 days?",
+          "a": "Many people notice better energy, weight balance and fewer symptoms. Results vary."
+        }
+      ],
+      "whatsappMessage": "Hi Heal2Fit, I'd like to know more about the ThyroVive thyroid program.",
+      "seo": {
+        "title": "ThyroVive: Thyroid Nutrition Program | Heal2Fit",
+        "description": "Personalised nutrition and lifestyle support for hypothyroid, hyperthyroid and Hashimoto's. 3 months, 100% online."
+      }
+    },
+    {
+      "slug": "diabetes",
+      "name": "Diabetes Reset",
+      "descriptor": "Diabetes Nutrition Program",
+      "duration": "3 months",
+      "icon": "db",
+      "cardLine": "Diabetes · better sugar control with food you enjoy.",
+      "hero": {
+        "h1": "Take control of your blood sugar with food you enjoy.",
+        "sub": "A personal plan built with carbohydrate counting, for diabetes, pre-diabetes and insulin resistance."
+      },
+      "whoItsFor": [
+        "All ages",
+        "Type 1, Type 2, pre-diabetes, recently diagnosed, insulin resistance and gestational diabetes",
+        "[CONFIRM: Pavani is a Certified Diabetic Educator. Show only once the certificate is supplied.]"
+      ],
+      "whatYouGet": [
+        "Personalised plan based on your blood sugar and your needs, with the carbohydrate counting method",
+        "Guidance on portions and food combinations for better after-meal sugars",
+        "High-fibre, balanced meals using local and traditional foods",
+        "Tracking of how your meals affect your sugar levels",
+        "Weight, activity and lifestyle guidance",
+        "Regular progress review and consultations"
+      ],
+      "expectOverTime": {
+        "status": "DRAFT, needs Pavani approval",
+        "steps": [
+          {
+            "label": "Week 1",
+            "text": "Your reports and readings reviewed, plan explained, you start logging food and readings."
+          },
+          {
+            "label": "Month 1",
+            "text": "You see how different meals affect your sugar."
+          },
+          {
+            "label": "1.5 months",
+            "text": "Plan fine-tuned to your readings."
+          },
+          {
+            "label": "2 months",
+            "text": "Steadier readings and energy for many people."
+          },
+          {
+            "label": "3 months",
+            "text": "A sustainable routine. Ask your doctor about repeating blood tests at the end of the program, since HbA1c reflects roughly three months. Results vary."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "Is it for Type 1, Type 2 and pre-diabetes?",
+          "a": "Yes, all of them, and gestational diabetes too."
+        },
+        {
+          "q": "Is it safe if I take insulin or tablets?",
+          "a": "Your medicines stay with your doctor. We follow your doctor's prescription and plan your food around it. Never change your medicine on your own."
+        },
+        {
+          "q": "How do you track progress?",
+          "a": "Through your blood sugar readings, HbA1c if your doctor orders it, weight and energy."
+        },
+        {
+          "q": "What if I feel low sugar (shakiness, sweating)?",
+          "a": "Follow your doctor's advice for low sugar and tell your doctor and your dietitian straight away."
+        },
+        {
+          "q": "Do I need tests before starting?",
+          "a": "Recent reports such as HbA1c, lipid profile and kidney function help us plan safely. Share what you have."
+        },
+        {
+          "q": "Is the diet very restrictive?",
+          "a": "No. It is balanced and uses familiar local foods, and you learn to manage meals yourself."
+        }
+      ],
+      "whatsappMessage": "Hi Heal2Fit, I'd like to know more about the Diabetes Reset program.",
+      "seo": {
+        "title": "Diabetes Reset: Diabetes Nutrition Program | Heal2Fit",
+        "description": "Personalised diabetes and pre-diabetes nutrition with carbohydrate counting. Works alongside your doctor. 3 months, 100% online."
+      }
+    },
+    {
+      "slug": "fertility",
+      "name": "Fertility Bloom",
+      "descriptor": "Fertility Nutrition Program",
+      "duration": "3 months",
+      "icon": "fe",
+      "cardLine": "Fertility · prepare your body for pregnancy.",
+      "hero": {
+        "h1": "Prepare your body for pregnancy, for you or as a couple.",
+        "sub": "Personal nutrition for hormones, cycles and reproductive health. One person or two."
+      },
+      "whoItsFor": [
+        "Women, men and couples planning pregnancy",
+        "Women with PCOD, PCOS or thyroid concerns",
+        "People who want to join alone or as a couple",
+        "People also working with a fertility doctor"
+      ],
+      "whatYouGet": [
+        "Personalised nutrition for reproductive health and hormone balance",
+        "Ovulation and cycle tracking guidance",
+        "Food planning for different phases of your cycle",
+        "Guidance on vitamins, minerals and fertility-supportive nutrients",
+        "For men: lifestyle and food changes to support sperm quality and motility",
+        "Healthy weight, stress and activity guidance"
+      ],
+      "expectOverTime": {
+        "status": "DRAFT, needs Pavani approval",
+        "steps": [
+          {
+            "label": "Week 1",
+            "text": "Health and cycle history reviewed, tracking set up, plan begins."
+          },
+          {
+            "label": "Month 1",
+            "text": "Routine settles; first patterns in your cycle tracking."
+          },
+          {
+            "label": "1.5 months",
+            "text": "Plan adjusts by cycle phase."
+          },
+          {
+            "label": "2 months",
+            "text": "Weight, energy and cycle patterns often become clearer."
+          },
+          {
+            "label": "3 months",
+            "text": "A stronger foundation for conception, and a plan to continue. Results vary."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "Is it for women only?",
+          "a": "No. Women, men and couples can join, or one partner alone."
+        },
+        {
+          "q": "Does it help with PCOD, thyroid or irregular periods?",
+          "a": "Yes. We build your plan around these conditions."
+        },
+        {
+          "q": "Will the plan be personal?",
+          "a": "Yes, based on your body, health and routine."
+        },
+        {
+          "q": "Does it cover sleep, stress and weight?",
+          "a": "Yes, as part of your lifestyle guidance."
+        },
+        {
+          "q": "Can I join if I am doing IVF or IUI?",
+          "a": "Nutrition support can sit alongside your fertility doctor's treatment. Talk to us and your doctor. [CONFIRM wording]"
+        },
+        {
+          "q": "Can you promise pregnancy?",
+          "a": "No one can. We help you prepare your body well. Results vary."
+        }
+      ],
+      "whatsappMessage": "Hi Heal2Fit, I'd like to know more about the Fertility Bloom program.",
+      "seo": {
+        "title": "Fertility Bloom: Fertility Nutrition Program | Heal2Fit",
+        "description": "Personalised nutrition for women, men and couples planning pregnancy. 3 months, 100% online."
+      }
+    },
+    {
+      "slug": "pregnancy",
+      "name": "Pregnancy Care",
+      "descriptor": "Pregnancy Diet Management Program",
+      "duration": "9 months",
+      "icon": "pg",
+      "cardLine": "Pregnancy · safe, trimester-wise nutrition.",
+      "hero": {
+        "h1": "Eat well through every trimester.",
+        "sub": "Safe, personal nutrition for you and your baby, planned trimester by trimester, with your doctor's guidance first."
+      },
+      "whoItsFor": [
+        "Pregnant women in any trimester",
+        "Including those with gestational diabetes, pregnancy-related concerns or special food needs"
+      ],
+      "whatYouGet": [
+        "Trimester-wise personalised plan, with calories adjusted for each trimester, following Indian Dietetic Association guidelines",
+        "Plan reviewed and updated every 15 days",
+        "Your reports and cravings are considered, including gestational diabetes",
+        "Guidance on folic acid, iron, calcium, protein and vitamin D, and on food safety, hydration and meal timing",
+        "Diet strategies for common concerns such as nausea and constipation",
+        "Healthy weight gain guidance",
+        "Safe activity as advised by your doctor. Some gynaecologists advise walking only, and we follow the doctor."
+      ],
+      "expectOverTime": {
+        "status": "DRAFT, needs Pavani approval",
+        "steps": [
+          {
+            "label": "First trimester",
+            "text": "A gentle plan for early pregnancy and food aversions or nausea."
+          },
+          {
+            "label": "Second trimester",
+            "text": "More energy; calories and nutrients adjust for baby's growth."
+          },
+          {
+            "label": "Third trimester",
+            "text": "Support for steady weight gain, comfort and preparing for delivery."
+          },
+          {
+            "label": "After delivery",
+            "text": "Guidance for recovery [CONFIRM whether included]."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "Is the plan different for each trimester?",
+          "a": "Yes. The plan changes every 15 days, and calories change with each trimester."
+        },
+        {
+          "q": "What about supplements?",
+          "a": "Supplements such as iron, folic acid, calcium or vitamin D come from your doctor. We plan your food around them."
+        },
+        {
+          "q": "Can I exercise?",
+          "a": "Only as your doctor allows. We follow your gynaecologist's advice."
+        },
+        {
+          "q": "Can I join if I have gestational diabetes?",
+          "a": "Yes. We consider your reports and plan carefully with your doctor."
+        },
+        {
+          "q": "Can I choose my foods and avoid allergies?",
+          "a": "Yes. Your plan respects your food preferences, allergies and culture."
+        }
+      ],
+      "whatsappMessage": "Hi Heal2Fit, I'd like to know more about the Pregnancy Care program.",
+      "seo": {
+        "title": "Pregnancy Care: Pregnancy Diet Program | Heal2Fit",
+        "description": "Trimester-wise pregnancy nutrition planned with your doctor's guidance first. 9 months, 100% online."
+      }
+    }
+  ],
+  "generalFaq": [
+    {
+      "group": "Results",
+      "items": [
+        {
+          "q": "Will I really lose weight?",
+          "a": "Most people who follow their plan do, but we cannot promise a number because every body is different. Our 3-month Weight Loss program typically brings 8–12 kg. What makes the difference is a plan you can follow, food photos that keep you accountable, and a plan that updates every week from your own measurements. Results vary."
+        },
+        {
+          "q": "Are the results sustainable?",
+          "a": "We build habits around your own kitchen, not extreme rules, so the changes are meant to last if you keep following the guidance."
+        },
+        {
+          "q": "What if my weight stops dropping?",
+          "a": "Your weekly measurements show it early. We review them and change your plan."
+        }
+      ]
+    },
+    {
+      "group": "Workouts",
+      "items": [
+        {
+          "q": "Do I need a gym or extra workouts?",
+          "a": "No. Workouts are designed for home. Join live yoga and workout sessions on Zoom, or use the recorded videos if you miss one."
+        }
+      ]
+    },
+    {
+      "group": "Food",
+      "items": [
+        {
+          "q": "Do I have to give up rice and roti?",
+          "a": "No. Your plan uses regular home food, quantified for you, and respects whether you are vegetarian or non-vegetarian and how often you cook."
+        },
+        {
+          "q": "Do you give supplements or pills?",
+          "a": "No. We do not sell or recommend supplements or pills for weight loss. Supplements your doctor has prescribed stay with your doctor, and we plan your food around them."
+        },
+        {
+          "q": "Will I get recipes and grocery guidance?",
+          "a": "Yes. Meal plans, easy recipes and grocery lists are included."
+        }
+      ]
+    },
+    {
+      "group": "Safety",
+      "items": [
+        {
+          "q": "Is it safe with my medicines or condition?",
+          "a": "We work alongside your doctor. Medicines and treatment decisions stay with your doctor, and we follow the plan your doctor has prescribed. Share your reports at the first consultation. Never stop or change medicines without your doctor."
+        },
+        {
+          "q": "Is there an age limit?",
+          "a": "No. Programs are for women and men of all ages. Older adults get extra attention."
+        }
+      ]
+    },
+    {
+      "group": "Cost and refunds",
+      "items": [
+        {
+          "q": "What does a program cost?",
+          "a": "Fees depend on the program and are shared on your free consultation call. The fee is fixed, with no hidden charges."
+        },
+        {
+          "q": "Do you give refunds?",
+          "a": "Payments are non-refundable once made. That is why the first consultation is free: ask us everything, then decide."
+        },
+        {
+          "q": "What does the free consultation include?",
+          "a": "A 10–15 minute call to understand your goal and suggest the right program. Paid coaching begins after enrolment."
+        }
+      ]
+    },
+    {
+      "group": "How it works",
+      "items": [
+        {
+          "q": "What happens after I pay?",
+          "a": "You get a welcome email within about 30 minutes, with an info document and a measurement sheet, and a welcome call explaining them. Then your first video consultation, then your plan."
+        },
+        {
+          "q": "How do I stay in touch?",
+          "a": "By WhatsApp and video calls during your whole program, based on team availability."
+        },
+        {
+          "q": "How long are the programs?",
+          "a": "Standard programs run 3 months. Weight Loss also has a 45-day option. Pregnancy Care runs 9 months."
+        }
+      ]
+    },
+    {
+      "group": "Worldwide",
+      "items": [
+        {
+          "q": "Do you work with people outside India?",
+          "a": "Yes. Programs are in English, and we also support Telugu and Hindi. Office hours and callbacks are in IST."
+        },
+        {
+          "q": "What are your office hours?",
+          "a": "Monday to Saturday, 9:00 am to 5:30 pm IST."
+        }
+      ]
+    }
+  ],
+  "pinnedFaqOnProgramPages": [
+    "Will I really lose weight?",
+    "Do you give refunds?",
+    "What does a program cost?"
+  ],
+  "homeFaqPreview": [
+    "Will I really lose weight?",
+    "Do I need a gym or extra workouts?",
+    "Do you give refunds?"
+  ],
+  "about": {
+    "h1": "Meet Dietitian Pavani.",
+    "sub": "Certified clinical dietitian focused on PCOD/PCOS, thyroid, diabetes and weight loss.",
+    "story": [
+      "My health journey started in 10th grade, when I was diagnosed with irregular menstrual cycles. During pregnancy I developed gestational diabetes and my weight rose to 102 kg.",
+      "Instead of accepting lifelong medication as my only path, I decided to understand my body. I completed my B.Sc. and M.Sc. in Food & Nutrition and applied what I learned to my own health.",
+      "Through balanced nutrition, regular exercise and sustainable changes, I lost 39 kg, from 102 kg to 63 kg, regained my energy and reduced my back pain. That is why I do this work."
+    ],
+    "howIHelp": "I help women and men improve health through personalised nutrition, movement, yoga and lifestyle coaching. I guide, educate and support you in making informed choices. I do not diagnose or treat medical conditions. I work alongside your healthcare team to help you build habits that last.",
+    "why": [
+      {
+        "t": "Clinical dietitians",
+        "d": "We follow Indian Dietetic Association guidelines. Every clinical case is handled by a clinical dietitian with an M.Sc. in Food & Nutrition."
+      },
+      {
+        "t": "Built around your life",
+        "d": "No fancy diets or supplements. They may work for two or three days, but then you return to normal food. Your plan fits how you really live."
+      },
+      {
+        "t": "Your own kitchen",
+        "d": "Home-cooked, familiar food, quantified for you."
+      },
+      {
+        "t": "Support all the way",
+        "d": "Food-photo review, weekly updates and continuous WhatsApp and video support."
+      }
+    ]
+  },
+  "team": [
+    {
+      "name": "Dietitian Pavani",
+      "role": "Founder, Clinical Dietitian",
+      "years": "15+ years"
+    },
+    {
+      "name": "N. Spoorthi Reddy",
+      "role": "Dietitian, Gut Health Coach",
+      "years": "5 years"
+    },
+    {
+      "name": "B. Sowmya",
+      "role": "Dietitian, Infertility Coach",
+      "years": "5 years"
+    },
+    {
+      "name": "Sai Chandana",
+      "role": "Dietitian, Weight Loss Coach",
+      "years": "5 years"
+    },
+    {
+      "name": "Harsha Vardhan",
+      "role": "Fitness Trainer",
+      "years": "4 years"
+    },
+    {
+      "name": "Aravind",
+      "role": "Fitness Trainer",
+      "years": "[PENDING: confirm years]"
+    }
+  ],
+  "whatsapp": {
+    "default": "Hi Heal2Fit, I'd like to know more about your programs.",
+    "urlPattern": "https://wa.me/917207325566?text=<URL-encoded message>"
+  },
+  "claimsPolicy": {
+    "never": [
+      "No cure, reverse or guarantee wording on pages",
+      "No 'no side effects', 'safe for everyone' or 'no weight gain after the program'",
+      "No 98% success rate, no 10,000+ clients, no 85% maintain results (unverified)",
+      "No invented reviews, names, photos, numbers or certificates",
+      "No prices on the site"
+    ],
+    "always": [
+      "Show 'Results vary' wherever a result appears",
+      "Show the doctor line on every condition program page",
+      "Show the refund line on every program page closing section and in the FAQ",
+      "Medicines stay with the doctor"
+    ]
+  },
+  "formFields": [
+    {
+      "name": "fullName",
+      "label": "Full name",
+      "required": true
+    },
+    {
+      "name": "phone",
+      "label": "Phone with country code",
+      "required": true,
+      "default": "+91 "
+    },
+    {
+      "name": "email",
+      "label": "Email",
+      "required": true,
+      "note": "Required because the team sends the welcome mail after enrolment; client may make it optional"
+    },
+    {
+      "name": "program",
+      "label": "Program of interest",
+      "options": [
+        "Not sure yet",
+        "Weight Loss Challenge",
+        "Rebalance Her (PCOD/PCOS)",
+        "ThyroVive (Thyroid)",
+        "Diabetes Reset",
+        "Fertility Bloom",
+        "Pregnancy Care"
+      ]
+    },
+    {
+      "name": "message",
+      "label": "Message (optional)",
+      "required": false
+    }
+  ],
+  "thankYou": {
+    "h1": "Thank you. We have received your request.",
+    "steps": [
+      {
+        "t": "We call you",
+        "d": "A free 10–15 minute consultation to understand your goal."
+      },
+      {
+        "t": "You decide",
+        "d": "No pressure. Ask us anything, including costs and refunds."
+      },
+      {
+        "t": "We start together",
+        "d": "After enrolment you get a welcome email and your first video consultation."
+      }
+    ]
+  }
+}

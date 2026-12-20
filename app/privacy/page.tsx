@@ -1,0 +1,18 @@
+import { meta } from "../data";
+import { config as site } from "@/site.config";
+const name = "Privacy policy";
+export const metadata = {
+  ...meta("/privacy/", name + " | Heal2Fit", name + " · " + site.brand),
+  robots: { index: false },
+};
+export default function Legal() {
+  return (
+    <section className="wrap sc">
+      <h1>{name}</h1>
+      <p className="pending">[Legal text to be supplied and reviewed]</p>
+      <a className="btn sec" href="/contact/">
+        Contact
+      </a>
+    </section>
+  );
+}

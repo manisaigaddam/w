@@ -10,6 +10,7 @@ export default function Legal() {
     <section className="wrap sc">
       <h1>{name}</h1>
       <p className="pending">[Legal text to be supplied and reviewed]</p>
+      <h2 id="refund">Refund policy</h2>
       <p>{site.refundLine}</p>
       <a className="btn sec" href="/contact/">
         Contact

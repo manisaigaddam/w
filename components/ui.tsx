@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ReactNode } from "react";
-import { programs, programPath, Program, request } from "@/app/data";
+import { programs, programPath, Program, request, chat } from "@/app/data";
 import { config as site } from "@/site.config";
 import { Icon } from "./icon";
 import { Carousel } from "./client";
@@ -25,49 +25,148 @@ export function Pending({ children }: { children: ReactNode }) {
     <p className="pending">[PENDING] {children}</p>
   ) : null;
 }
+function SocialLinks() {
+  const links = [
+    { name: "WhatsApp", href: chat(), icon: <Icon name="chat" size={23} /> },
+    {
+      name: "Instagram",
+      href: "https://www.instagram.com/" + site.instagram + "/",
+      icon: (
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          aria-hidden="true"
+        >
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+          <circle cx="12" cy="12" r="4.5" />
+          <circle
+            cx="17.6"
+            cy="6.4"
+            r="1.2"
+            stroke="none"
+            fill="currentColor"
+          />
+        </svg>
+      ),
+    },
+    {
+      name: "YouTube",
+      href: site.social.YouTube,
+      icon: (
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            fillRule="evenodd"
+            d="M12 4C8 4 4 4.2 2.8 4.9 1.3 5.7 1 8.3 1 12s.3 6.3 1.8 7.1C4 19.8 8 20 12 20s8-.2 9.2-.9C22.7 18.3 23 15.7 23 12s-.3-6.3-1.8-7.1C20 4.2 16 4 12 4ZM10 8.3v7.4l6.3-3.7Z"
+          />
+        </svg>
+      ),
+    },
+    {
+      name: "Facebook",
+      href: site.social.Facebook,
+      icon: (
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M23 12a11 11 0 1 0-12.7 10.87v-7.69H7.5V12h2.8V9.57c0-2.77 1.65-4.3 4.16-4.3 1.2 0 2.47.22 2.47.22v2.7h-1.4c-1.37 0-1.8.85-1.8 1.72V12h3.06l-.49 3.18h-2.57v7.69A11 11 0 0 0 23 12Z" />
+        </svg>
+      ),
+    },
+  ];
+  return (
+    <div className="h-socials">
+      {links.map(({ name, href, icon }) =>
+        href ? (
+          <a
+            key={name}
+            aria-label={name}
+            title={name}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {icon}
+          </a>
+        ) : (
+          <span
+            key={name}
+            role="img"
+            aria-label={name + " link pending"}
+            title={name + " link pending"}
+          >
+            {icon}
+          </span>
+        ),
+      )}
+    </div>
+  );
+}
 export function Footer() {
   return (
-    <footer>
-      <div className="wrap">
-        <div className="footgrid">
+    <footer className="h-footer">
+      <div className="h-frame">
+        <div className="h-columns">
           <div>
             <Logo />
-            <p>{site.location}</p>
-            <p>{site.hours.label}</p>
+            <p>
+              Heal2Fit helps you build a healthier relationship with food.
+              Our goal is to make balanced eating a natural part of your life.
+            </p>
           </div>
           <div>
+            <h3>Explore</h3>
+            <a href="/about/">About us</a>
+            <a href="/#how">How it works</a>
+            {site.media && <a href="/#reviews">Client stories</a>}
+            <a href="/faq/">FAQs</a>
+            <a href="/contact/">Contact us</a>
+          </div>
+          <div>
+            <h3>Programs</h3>
+            {programs.map((p) => (
+              <a key={p.slug} href={programPath(p)}>
+                {p.name}
+              </a>
+            ))}
+          </div>
+          <div>
+            <h3>Contact</h3>
             {site.phones.map((n, i) => (
               <a key={n} href={"tel:" + site.phonesE164[i]}>
-                <Icon name="call" size={17} />
-                {n}
+                +91 {n}
               </a>
             ))}
-            <a href={"mailto:" + site.email}>
-              <Icon name="mail" size={17} />
-              {site.email}
-            </a>
-            {Object.entries(site.social).map(([name, url]) => (
-              <a key={name} href={url}>
-                {name}
-              </a>
-            ))}
+            <a href={"mailto:" + site.email}>{site.email}</a>
+            <p>
+              {site.location}
+              <br />
+              {site.hours.label}
+            </p>
           </div>
-          <div className="links">
-            <a href="/programs/">Programs</a>
-            <a href="/about/">About</a>
-            <a href="/faq/">FAQ</a>
-            <a href="/contact/">Contact</a>
-            <a href="/#how">How it works</a>
-            {site.media && <a href="/#reviews">Reviews</a>}
+          <div className="h-connect">
+            <h3>Connect</h3>
+            <SocialLinks />
           </div>
         </div>
-        <div className="legal">
-          <span>
-            Results vary. Nutrition support works alongside your doctor’s care.
-            Payments are non-refundable once made.
-          </span>
-          <a href="/privacy/">Privacy</a>
-          <a href="/terms/">Terms and refund policy</a>
+        <div className="h-bottom">
+          <span>© {new Date().getFullYear()} Heal2Fit</span>
+          <a href="/privacy/">Privacy Policy</a>
+          <a href="/terms/">Terms &amp; Conditions</a>
+          <a href="/terms/#refund">Refund Policy</a>
         </div>
       </div>
     </footer>
@@ -268,13 +367,15 @@ export function Reviews({ photos = false }: { photos?: boolean }) {
                   </figcaption>
                 </figure>
               ))
-            : reviews.map(([name, quote]) => (
-                <blockquote className="card" key={name}>
-                  <span aria-hidden="true">“</span>
-                  <p>{quote}</p>
-                  <b>{name}</b>
-                </blockquote>
-              ))}
+            : reviews
+                .filter((row) => !row[3])
+                .map(([name, quote]) => (
+                  <blockquote className="card" key={name}>
+                    <span aria-hidden="true">“</span>
+                    <p>{quote}</p>
+                    <b>{name}</b>
+                  </blockquote>
+                ))}
         </Carousel>
         <small>
           {site.resultsLine}

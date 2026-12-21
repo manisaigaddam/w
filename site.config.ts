@@ -8,7 +8,10 @@ export const config = {
   endpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT || "",
   googleForm: process.env.NEXT_PUBLIC_GOOGLE_FORM_URL || "",
   analytics: process.env.NEXT_PUBLIC_GA_ID || "",
-  social: {} as Record<string, string>,
+  social: {
+    YouTube: process.env.NEXT_PUBLIC_YOUTUBE_URL,
+    Facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL,
+  },
   placeholders: process.env.SHOW_PLACEHOLDERS === "true",
   media:
     process.env.PREVIEW_MEDIA === "true" ||

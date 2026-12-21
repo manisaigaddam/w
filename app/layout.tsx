@@ -5,8 +5,8 @@ import { Footer, Logo } from "@/components/ui";
 import "./tokens.css";
 import "./utilities.css";
 import "./globals.css";
+import "./home.css";
 export const metadata = {
-  icons: { icon: "/logo.webp" },
   metadataBase: new URL(site.url),
   title: site.brand,
   description: site.positioning,

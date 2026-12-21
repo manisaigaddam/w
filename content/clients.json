@@ -2,21 +2,27 @@
   "reviews": [
     [
       "Monika",
-      "Am really enjoying ur diet with home based ingredients/food..... Thank you so much for guiding me..."
+      "Am really enjoying ur diet with home based ingredients/food..... Thank you so much for guiding me...",
+      "5 kg lost in 40 days"
     ],
     [
       "Bindu",
-      "i am very happy for your comfortable meal plan andi thank you so much."
+      "i am very happy for your comfortable meal plan andi thank you so much.",
+      "7 kg lost in 2 months"
     ],
     [
       "Radhika",
-      "I have changed my self discipline in food habits taking healthy diet and doing exercises for healthy life it's an amazing change in my self"
+      "I have changed my self discipline in food habits taking healthy diet and doing exercises for healthy life it's an amazing change in my self",
+      "10 kg lost in 3 months",
+      "5"
     ],
     [
       "Koushik",
-      "I have started the diet like around 2 weeks back and i can see a lot of difference in me"
+      "I have started the diet like around 2 weeks back and i can see a lot of difference in me",
+      "2 weeks into the program"
     ]
   ],
+  "storyProgram": { "slug": "weight-loss", "days": 90 },
   "stories": [
     [
       "Harshitha",

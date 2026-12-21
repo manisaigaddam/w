@@ -92,7 +92,9 @@ export function Navigation({ logo }: { logo: ReactNode }) {
           {logo}
           <div className="tools flex items-center">
             <Button asChild>
-              <a href={path === "/contact/" ? "#consultation" : request(current)}>
+              <a
+                href={path === "/contact/" ? "#consultation" : request(current)}
+              >
                 Free Consultation <Icon name="arrow" />
               </a>
             </Button>

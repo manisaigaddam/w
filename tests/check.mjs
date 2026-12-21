@@ -138,14 +138,45 @@ try {
       let overflow = await page.evaluate(
         () => document.documentElement.scrollWidth > innerWidth,
       );
-      if (
-        path === "/" &&
-        (await page
-          .locator(".cols .num")
-          .first()
-          .evaluate((e) => e.offsetHeight > 60))
-      )
-        errors.push([path, width, "numeral wraps"]);
+      if (path === "/") {
+        assert.equal(
+          await page.locator(".h-programs [data-program]").count(),
+          programs.length,
+        );
+        assert.equal(await page.locator(".h-faq details").count(), 6);
+        assert.equal(
+          await page.locator(".h-columns > :last-child .h-socials svg").count(),
+          4,
+        );
+        assert.equal(
+          await page.locator(".h-columns > :first-child p").count(),
+          1,
+        );
+        assert.equal(
+          await page.locator('link[rel="icon"][href*="icon.png"]').count(),
+          1,
+        );
+        assert.equal(
+          await page.locator(".numbers,.rot,.floating,.ring").count(),
+          0,
+        );
+        assert(
+          await page.locator(".whatsapp").evaluate((el) => {
+            const rect = el.getBoundingClientRect();
+            return (
+              rect.bottom > innerHeight - 40 &&
+              rect.right > innerWidth - 40 &&
+              document
+                .elementFromPoint(
+                  rect.x + rect.width / 2,
+                  rect.y + rect.height / 2,
+                )
+                ?.closest("a") === el
+            );
+          }),
+          "WhatsApp at " + width,
+        );
+      }
       if (overflow) errors.push([path, width, "overflow"]);
       if (
         process.env.SHOTS &&
@@ -160,6 +191,74 @@ try {
   }
   await page.goto(base + "/");
   await page.getByRole("link", { name: "Explore Programs" }).click();
+  await page.waitForURL(base + "/#programs");
+  await page.locator(".h-options label").nth(2).click();
+  assert(await page.locator(".h-options input").nth(2).isChecked());
+  assert.equal(
+    await page
+      .locator(".h-options img")
+      .nth(2)
+      .evaluate((el) => getComputedStyle(el).opacity),
+    "1",
+  );
+  if (await page.locator("#reviews").count()) {
+    const { stories, reviews } = JSON.parse(
+      fs.readFileSync("content/clients.json"),
+    );
+    assert.equal(await page.locator(".h-gallery").count(), 1);
+    assert.equal(await page.locator(".h-track figure").count(), stories.length);
+    assert.equal(
+      await page.locator(".h-track > blockquote").count(),
+      reviews.filter((r) => !r[3]).length,
+    );
+    assert.equal(
+      await page.locator(".h-track figure img").count(),
+      2 * stories.length,
+    );
+    for (const [i, [name, start, end]] of stories.entries()) {
+      const card = page
+        .locator(".h-comparison")
+        .filter({ has: page.locator('[data-pair="' + i + '"]') });
+      assert.deepEqual(
+        await card.locator(".h-photo strong").allTextContents(),
+        [start + " kg", end + " kg"],
+      );
+      assert.equal(
+        await card.locator("figcaption small").textContent(),
+        start - end + " kg lost in 3 months",
+      );
+      assert((await card.locator("figcaption").textContent()).includes(name));
+      assert.equal(
+        await card.locator("button, a, dialog, blockquote").count(),
+        0,
+      );
+    }
+    assert.deepEqual(
+      await page.locator(".h-review cite small").allTextContents(),
+      reviews.filter((r) => !r[3]).map((r) => r[2]),
+    );
+    const homeUrl = page.url();
+    await page.locator(".h-comparison").first().click();
+    assert.equal(page.url(), homeUrl);
+    assert.equal(await page.locator("dialog[open]").count(), 0);
+    assert.equal(await page.locator(".h-pause").count(), 0);
+    await page.getByRole("button", { name: "Next story" }).click();
+    await page.waitForFunction(
+      () => document.querySelector(".h-track").scrollLeft > 0,
+    );
+    await page.getByRole("button", { name: "Previous story" }).click();
+    await page.waitForFunction(
+      () => document.querySelector(".h-track").scrollLeft === 0,
+    );
+  }
+  await page.locator(".h-faq summary").first().click();
+  assert(
+    await page
+      .locator(".h-faq details")
+      .first()
+      .evaluate((el) => el.open),
+  );
+  await page.locator(".h-title .h-link").click();
   await page.waitForURL(base + "/programs/");
   assert.equal(
     await page.locator(".programs .program").count(),
@@ -194,7 +293,7 @@ try {
   await page.locator(".theme").click();
   const clock = await browser.newPage();
   await clock.clock.setFixedTime(new Date("2026-12-19T03:30:00Z"));
-  await clock.goto(base + "/");
+  await clock.goto(base + "/contact/");
   await clock
     .getByText(/Open today/)
     .first()

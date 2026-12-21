@@ -1,6 +1,6 @@
 import { Steps } from "@/components/ui";
 import { Icon } from "@/components/icon";
-import { meta, chat, thankYou } from "../data";
+import { meta, thankYou } from "../data";
 import { config as site } from "@/site.config";
 export const metadata = {
   ...meta("/thank-you/", "Thank you | Heal2Fit", site.callbackPromise),
@@ -18,9 +18,6 @@ export default function Thanks() {
       <div className="flex justify-center gap-3 flex-wrap">
         <a href="/faq/" className="btn pri">
           Read the FAQ
-        </a>
-        <a className="btn sec" href={chat()}>
-          Chat on WhatsApp
         </a>
         <a className="btn sec" href="/">
           Back to Home

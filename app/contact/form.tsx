@@ -182,6 +182,8 @@ export default function Form() {
           <a
             className="btn sec"
             href={chat(programs.find((p) => p.slug === selected))}
+            target="_blank"
+            rel="noopener noreferrer"
           >
             WhatsApp
           </a>

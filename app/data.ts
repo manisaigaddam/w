@@ -4,14 +4,6 @@ import type { Metadata } from "next";
 export const { programs, about, team, thankYou, generalFaq } = data;
 export type Program = (typeof programs)[number];
 export const faqs = generalFaq.flatMap((group) => group.items);
-export const goals = [
-  "Lose weight",
-  "PCOD / PCOS",
-  "Thyroid",
-  "Blood sugar",
-  "Fertility",
-  "Pregnancy",
-];
 export const programPath = (p: Program) => "/programs/" + p.slug + "/";
 export const chat = (p?: Program) =>
   "https://wa.me/" +

@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { config as site } from "@/site.config";
 import { programs, chat, request, programPath } from "@/app/data";
 import { Icon } from "./icon";
+import { Button } from "./ui/button";
 export function track(name: string, params: Record<string, string> = {}) {
   if (site.analytics)
     (window as Window & { gtag?: (...args: unknown[]) => void }).gtag?.(
@@ -70,14 +71,6 @@ export function Navigation({ logo }: { logo: ReactNode }) {
     } catch {}
     track("theme_toggle", { theme });
   }
-  const cta = (
-    <a
-      className="btn pri"
-      href={path === "/contact/" ? "#consultation" : request(current)}
-    >
-      Free Consultation <Icon name="arrow" />
-    </a>
-  );
   const link = (name: string, href: string) => (
     <a aria-current={path === href ? "page" : undefined} href={href}>
       {name}
@@ -97,18 +90,24 @@ export function Navigation({ logo }: { logo: ReactNode }) {
       >
         <div className="wrap bar flex items-center justify-between">
           {logo}
-          <div className="tools flex gap-2 items-center">
-            <div className="desktop">{cta}</div>
-            <button
+          <div className="tools flex items-center">
+            <Button asChild>
+              <a href={path === "/contact/" ? "#consultation" : request(current)}>
+                Free Consultation <Icon name="arrow" />
+              </a>
+            </Button>
+            <Button
+              variant="ghost"
               onClick={change}
-              className="round theme"
+              className="theme"
               aria-label="Switch light or dark theme"
             >
               <Icon name="sun" />
               <Icon name="moon" />
-            </button>
-            <button
-              className="round mobile"
+            </Button>
+            <Button
+              variant="ghost"
+              className="mobile"
               ref={menu}
               aria-label="Menu"
               aria-expanded={open}
@@ -118,8 +117,12 @@ export function Navigation({ logo }: { logo: ReactNode }) {
                 setDrop(false);
               }}
             >
-              <Icon name={open ? "close" : "menu"} />
-            </button>
+              <span className="menuLines" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </span>
+            </Button>
           </div>
           <nav id="nav" className={open ? "shown" : ""} aria-label="Main">
             {link("Home", "/")}
@@ -155,13 +158,16 @@ export function Navigation({ logo }: { logo: ReactNode }) {
           </nav>
         </div>
       </header>
-      <div className="mobile dock">
-        <a className="btn sec" href={chat(current)}>
-          <Icon name="chat" />
-          WhatsApp
-        </a>
-        {cta}
-      </div>
+      <a
+        className="whatsapp"
+        href={chat(current)}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp (opens in a new tab)"
+        title="Chat on WhatsApp"
+      >
+        <Icon name="chat" size={32} />
+      </a>
     </>
   );
 }
@@ -197,10 +203,10 @@ export function Status() {
       {open === undefined ? (
         site.hours.label
       ) : (
-        <span className="pill">
-          <i className={open ? "dot" : "dot off"} />
-          {open ? site.statusChip.open : site.statusChip.closed}
-        </span>
+        <>
+          <i className={open ? "dot" : "dot off"} aria-hidden="true" />
+          <span>{open ? site.statusChip.open : site.statusChip.closed}</span>
+        </>
       )}
     </div>
   );
@@ -229,21 +235,6 @@ export function Counter({ n }: { n: number }) {
     };
   }, [n]);
   return <span ref={ref}>{n}</span>;
-}
-export function Pause() {
-  const [paused, set] = useState(false);
-  return (
-    <button
-      className="round pauseMotion"
-      aria-label={paused ? "Resume motion" : "Pause motion"}
-      onClick={() => {
-        document.documentElement.classList.toggle("paused", !paused);
-        set(!paused);
-      }}
-    >
-      <Icon name={paused ? "play" : "pause"} size={16} />
-    </button>
-  );
 }
 export function Carousel({
   children,

@@ -10,9 +10,9 @@ import {
   FAQ,
   Pending,
 } from "@/components/ui";
-import { Status, Counter, Pause } from "@/components/client";
+import { Status, Counter } from "@/components/client";
 import { Icon } from "@/components/icon";
-import { meta, goals, programs, programPath, pickFaq } from "./data";
+import { meta, pickFaq } from "./data";
 import { config as site } from "@/site.config";
 import content from "@/content/content.json";
 export const metadata = meta("/", site.brand, site.positioning);
@@ -52,36 +52,13 @@ export default function Home() {
               world.
             </p>
             <div className="a4">
-              <Actions />
+              <Actions explore />
             </div>
           </div>
           <Portrait badges />
         </div>
-        <div className="goals">
-          <b>I want to</b>
-          <div className="chips">
-            {goals.map((g, i) => (
-              <a className="chip" href={programPath(programs[i])} key={g}>
-                {g}
-              </a>
-            ))}
-          </div>
-          <Pause />
-        </div>
       </Hero>
-      <div className="ribbon deep">
-        {[0, 1].map((i) => (
-          <div key={i} aria-hidden={i === 1} className="marquee">
-            {site.ribbon.map((item) => (
-              <span key={item}>
-                <Icon name="star" size={15} />
-                {item}
-              </span>
-            ))}
-          </div>
-        ))}
-      </div>
-      <section className="sc">
+      <section className="sc" id="programs">
         <div className="wrap">
           <h2>Choose your program</h2>
           <p className="lead">

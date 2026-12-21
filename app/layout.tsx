@@ -61,7 +61,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <a href="#main" className="skip">
           Skip to content
         </a>
-        <Navigation logo={<Logo />} />
+        <Navigation logo={<Logo onDark />} />
         <main id="main">{children}</main>
         <Footer />
       </body>

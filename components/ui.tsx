@@ -1,20 +1,21 @@
 import Image from "next/image";
 import { ReactNode } from "react";
-import { programs, programPath, Program, chat, request } from "@/app/data";
+import { programs, programPath, Program, request } from "@/app/data";
 import { config as site } from "@/site.config";
 import { Icon } from "./icon";
 import { Carousel } from "./client";
+import { Button } from "./ui/button";
 import clients from "@/content/clients.json";
 const { reviews, stories } = clients;
-export function Logo() {
+export function Logo({ onDark = false }: { onDark?: boolean }) {
   return (
-    <a href="/" className="plate">
+    <a href="/" className="plate" aria-label="Heal2Fit home">
       <Image
-        width={146}
-        height={54}
-        src="/logo.webp"
+        width={onDark ? 450 : 360}
+        height={onDark ? 150 : 134}
+        src={onDark ? "/logo-night.png" : "/logo.webp"}
         alt={site.brand}
-        priority
+        priority={onDark}
       />
     </a>
   );
@@ -72,16 +73,21 @@ export function Footer() {
     </footer>
   );
 }
-export function Actions({ p }: { p?: Program }) {
+export function Actions({ p, explore }: { p?: Program; explore?: boolean }) {
   return (
     <div className="actions flex flex-wrap gap-3">
-      <a className="btn pri" href={request(p)}>
-        Free Consultation <Icon name="arrow" />
-      </a>
-      <a className="btn ghost" href={chat(p)}>
-        <Icon name="chat" />
-        Chat on WhatsApp
-      </a>
+      <Button asChild>
+        <a href={request(p)}>
+          Free Consultation <Icon name="arrow" />
+        </a>
+      </Button>
+      {explore && (
+        <Button asChild variant="outline">
+          <a href="/programs/">
+            Explore Programs <Icon name="arrow" />
+          </a>
+        </Button>
+      )}
     </div>
   );
 }

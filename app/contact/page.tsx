@@ -32,7 +32,13 @@ export default function Contact() {
       </Hero>
       <section className="wrap sc contacts">
         {methods.map(([icon, label, text, href]) => (
-          <a className="card lift" href={href} key={href}>
+          <a
+            className="card lift"
+            href={href}
+            key={href}
+            target={icon === "chat" ? "_blank" : undefined}
+            rel={icon === "chat" ? "noopener noreferrer" : undefined}
+          >
             <span className="tile">
               <Icon name={icon} />
             </span>

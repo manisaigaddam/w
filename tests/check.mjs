@@ -30,9 +30,11 @@ try {
   page.on("console", (m) => {
     if (m.type() === "error") errors.push(m.text().slice(0, 140));
   });
-  await page.route("**/*", (route) =>
-    route.request().url().startsWith(base) ? route.continue() : route.abort(),
-  );
+  await page
+    .context()
+    .route("**/*", (route) =>
+      route.request().url().startsWith(base) ? route.continue() : route.abort(),
+    );
   for (const path of paths) {
     const response = await page.goto(base + path);
     assert.equal(response.status(), 200, path);
@@ -43,8 +45,37 @@ try {
     await page.evaluate(async () => await document.fonts.ready);
     const issue = await page.evaluate(async () => {
       const problems = [];
+      if (
+        document.querySelector(
+          ".dock, .goals, .ribbon, .pauseMotion, .actions a[href*='wa.me']",
+        )
+      )
+        problems.push("obsolete call to action");
+      for (const el of document.querySelectorAll(
+        "header .plate, .tools button",
+      )) {
+        const style = getComputedStyle(el);
+        if (
+          style.borderTopWidth !== "0px" ||
+          style.backgroundColor !== "rgba(0, 0, 0, 0)"
+        )
+          problems.push("unexpected header border or background");
+      }
+      const wa = document.querySelectorAll("a.whatsapp");
+      if (
+        wa.length !== 1 ||
+        wa[0].hostname !== "wa.me" ||
+        getComputedStyle(wa[0]).position !== "fixed"
+      )
+        problems.push("floating WhatsApp link");
       for (const a of document.querySelectorAll("a")) {
-        if (a.hostname === "wa.me" && a.pathname !== "/917207325566")
+        if (
+          a.hostname === "wa.me" &&
+          (a.pathname !== "/917207325566" ||
+            a.target !== "_blank" ||
+            !a.relList.contains("noopener") ||
+            !a.relList.contains("noreferrer"))
+        )
           problems.push(a.href);
         if (a.origin === location.origin) {
           const resp = await fetch(a.href);
@@ -76,8 +107,34 @@ try {
       return problems;
     });
     if (issue.length) errors.push([path, issue]);
-    for (const width of [1280, 768, 375, 320]) {
+    const program = programs.find((p) => path === "/programs/" + p.slug + "/");
+    if (program) {
+      const href = await page.locator(".whatsapp").getAttribute("href");
+      assert.equal(
+        new URL(href).searchParams.get("text"),
+        program.whatsappMessage,
+      );
+    }
+    for (const width of [1280, 768, 375, 360, 320]) {
       await page.setViewportSize({ width, height: 850 });
+      const headerFits = await page
+        .locator("header .plate, .tools > *")
+        .evaluateAll((controls) => {
+          const bar = document.querySelector(".bar").getBoundingClientRect();
+          let right = bar.left;
+          return controls.every((el) => {
+            const rect = el.getBoundingClientRect();
+            if (!rect.width && innerWidth >= 1024 && el.matches(".mobile"))
+              return true;
+            const fits =
+              rect.width > 0 &&
+              rect.left >= right &&
+              rect.right <= bar.right + 0.5;
+            right = rect.right;
+            return fits;
+          });
+        });
+      assert(headerFits, path + " header at " + width);
       let overflow = await page.evaluate(
         () => document.documentElement.scrollWidth > innerWidth,
       );
@@ -102,11 +159,35 @@ try {
     console.log("Checked", path);
   }
   await page.goto(base + "/");
+  await page.getByRole("link", { name: "Explore Programs" }).click();
+  await page.waitForURL(base + "/programs/");
+  assert.equal(
+    await page.locator(".programs .program").count(),
+    programs.length,
+  );
+  await page.goto(base + "/");
+  const lines = page.locator(".menuLines span");
+  assert.equal(await lines.count(), 3);
+  assert(
+    await lines.evaluateAll((els) =>
+      els.every((el) => el.offsetWidth > el.offsetHeight),
+    ),
+  );
   await page.getByLabel("Menu", { exact: true }).click();
+  assert.equal(
+    await lines.nth(1).evaluate((el) => getComputedStyle(el).opacity),
+    "0",
+  );
+  assert(await page.locator("#nav").isVisible());
   await page.getByRole("button", { name: "Programs", exact: true }).click();
   await page.keyboard.press("Escape");
   assert.equal(await page.locator(".options").count(), 0);
   await page.keyboard.press("Escape");
+  assert(await page.locator("#nav").isHidden());
+  assert.equal(
+    await lines.nth(1).evaluate((el) => getComputedStyle(el).opacity),
+    "1",
+  );
   await page.locator(".theme").click();
   await page.reload();
   assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
@@ -128,6 +209,20 @@ try {
   }
   await clock.close();
   await page.goto(base + "/programs/weight-loss/");
+  // Intercept the new tab locally so no message or request goes to WhatsApp.
+  await page
+    .context()
+    .route("https://wa.me/**", (r) =>
+      r.fulfill({ contentType: "text/plain", body: "Local test" }),
+    );
+  const [popup] = await Promise.all([
+    page.waitForEvent("popup"),
+    page.locator(".whatsapp").click(),
+  ]);
+  await popup.waitForURL("https://wa.me/**");
+  assert.equal(await popup.evaluate(() => window.opener), null);
+  await popup.close();
+  assert.equal(page.url(), base + "/programs/weight-loss/");
   const option = page.locator(".seg button").last();
   if (await page.locator(".timeline").count())
     assert.equal(await page.locator(".timeline li").count(), 5);
@@ -146,7 +241,7 @@ try {
       .first()
       .evaluate((d) => d.open),
   );
-  await page.locator(".dock .pri").click();
+  await page.locator("header .pri").click();
   await page.waitForURL(/contact/);
   await page.waitForFunction(
     () => document.querySelector("select")?.value === "weight-loss",

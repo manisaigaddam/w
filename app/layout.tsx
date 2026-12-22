@@ -14,8 +14,10 @@ export const metadata = {
     ? { index: false, follow: false }
     : undefined,
 };
+/* Light/dark theme auto-detection commented out — daylight palette locked site-wide.
 const theme =
   "(function(){var v;try{v=localStorage.getItem('theme')}catch{}document.documentElement.dataset.theme=v||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()";
+*/
 const schema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
@@ -35,7 +37,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       className={body.variable + " " + heading.variable}
     >
       <head>
+        {/* Light/dark theme script commented out intentionally.
         <script dangerouslySetInnerHTML={{ __html: theme }} />
+        */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
@@ -61,7 +65,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <a href="#main" className="skip">
           Skip to content
         </a>
-        <Navigation logo={<Logo onDark />} />
+        <Navigation logo={<Logo />} />
         <main id="main">{children}</main>
         <Footer />
       </body>

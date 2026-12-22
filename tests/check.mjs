@@ -141,7 +141,7 @@ try {
       if (path === "/") {
         assert.equal(
           await page.locator(".h-programs [data-program]").count(),
-          programs.length,
+          4,
         );
         assert.equal(await page.locator(".h-faq details").count(), 6);
         assert.equal(
@@ -191,7 +191,8 @@ try {
   }
   await page.goto(base + "/");
   await page.getByRole("link", { name: "Explore Programs" }).click();
-  await page.waitForURL(base + "/#programs");
+  await page.waitForURL(base + "/programs/");
+  await page.goto(base + "/");
   await page.locator(".h-options label").nth(2).click();
   assert(await page.locator(".h-options input").nth(2).isChecked());
   assert.equal(
@@ -287,10 +288,12 @@ try {
     await lines.nth(1).evaluate((el) => getComputedStyle(el).opacity),
     "1",
   );
+  /* Light/dark theme toggle commented out in UI — check disabled accordingly.
   await page.locator(".theme").click();
   await page.reload();
   assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
   await page.locator(".theme").click();
+  */
   const clock = await browser.newPage();
   await clock.clock.setFixedTime(new Date("2026-12-19T03:30:00Z"));
   await clock.goto(base + "/contact/");

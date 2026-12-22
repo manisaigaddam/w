@@ -17,10 +17,35 @@ export function Navigation({ logo }: { logo: ReactNode }) {
   const path = usePathname();
   const current = programs.find((p) => programPath(p) === path);
   const [open, setOpen] = useState(false),
-    [drop, setDrop] = useState(false);
+    [drop, setDrop] = useState(false),
+    [scrolled, setScrolled] = useState(false);
   const menu = useRef<HTMLButtonElement>(null),
     trigger = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
+  const closeTimer = useRef<number | null>(null);
+  function cancelClose() {
+    if (closeTimer.current !== null) {
+      window.clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  }
+  function scheduleClose() {
+    cancelClose();
+    closeTimer.current = window.setTimeout(() => setDrop(false), 140);
+  }
+  function isDesktopHover() {
+    return (
+      typeof window !== "undefined" &&
+      window.matchMedia("(min-width: 1024px) and (hover: hover)").matches
+    );
+  }
+  useEffect(() => () => cancelClose(), []);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   useEffect(() => {
     function click(e: MouseEvent) {
       const el = e.target as Element;
@@ -62,6 +87,7 @@ export function Navigation({ logo }: { logo: ReactNode }) {
       document.removeEventListener("toggle", toggle, true);
     };
   }, [open, drop, path]);
+  /* Light/dark theme switcher commented out — daylight palette locked site-wide.
   function change() {
     const root = document.documentElement;
     const theme = root.dataset.theme === "dark" ? "light" : "dark";
@@ -71,6 +97,7 @@ export function Navigation({ logo }: { logo: ReactNode }) {
     } catch {}
     track("theme_toggle", { theme });
   }
+  */
   const link = (name: string, href: string) => (
     <a aria-current={path === href ? "page" : undefined} href={href}>
       {name}
@@ -80,7 +107,8 @@ export function Navigation({ logo }: { logo: ReactNode }) {
     <>
       <header
         ref={header}
-        className="deep"
+        className="site-header"
+        data-scrolled={scrolled ? "true" : "false"}
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget)) {
             setOpen(false);
@@ -98,6 +126,7 @@ export function Navigation({ logo }: { logo: ReactNode }) {
                 Free Consultation <Icon name="arrow" />
               </a>
             </Button>
+            {/* Theme toggle commented out intentionally.
             <Button
               variant="ghost"
               onClick={change}
@@ -107,6 +136,7 @@ export function Navigation({ logo }: { logo: ReactNode }) {
               <Icon name="sun" />
               <Icon name="moon" />
             </Button>
+            */}
             <Button
               variant="ghost"
               className="mobile"
@@ -130,6 +160,17 @@ export function Navigation({ logo }: { logo: ReactNode }) {
             {link("Home", "/")}
             <div
               className="dropdown"
+              onPointerEnter={(e) => {
+                if (e.pointerType === "mouse" && isDesktopHover()) {
+                  cancelClose();
+                  setDrop(true);
+                }
+              }}
+              onPointerLeave={(e) => {
+                if (e.pointerType === "mouse" && isDesktopHover()) {
+                  scheduleClose();
+                }
+              }}
               onBlur={(e) => {
                 if (!e.currentTarget.contains(e.relatedTarget)) setDrop(false);
               }}
@@ -138,7 +179,10 @@ export function Navigation({ logo }: { logo: ReactNode }) {
                 ref={trigger}
                 className={path.startsWith("/programs") ? "active" : ""}
                 aria-expanded={drop}
-                onClick={() => setDrop(!drop)}
+                onClick={() => {
+                  cancelClose();
+                  setDrop(!drop);
+                }}
               >
                 Programs <Icon name="down" size={16} />
               </button>
@@ -160,6 +204,16 @@ export function Navigation({ logo }: { logo: ReactNode }) {
           </nav>
         </div>
       </header>
+      {open && (
+        <div
+          className="nav-backdrop"
+          aria-hidden="true"
+          onClick={() => {
+            setOpen(false);
+            setDrop(false);
+          }}
+        />
+      )}
       <a
         className="whatsapp"
         href={chat(current)}

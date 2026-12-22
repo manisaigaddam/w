@@ -5,6 +5,7 @@ import content from "@/content/content.json";
 import clients from "@/content/clients.json";
 import { FAQ } from "./ui";
 import { Icon } from "./icon";
+import { Reveal } from "./reveal";
 import { StoryRail } from "./story-rail";
 
 function Stories() {
@@ -74,10 +75,10 @@ function Stories() {
     >
       <div className="h-frame">
         <div className="h-story-heading">
-          <h2 id="story-title">The Heal2Fit experience</h2>
+          <h2 id="story-title">Lasting change, in their words</h2>
           <p>
-            Our clients share their weight loss results and what it’s like to
-            follow a personalised nutrition plan.
+            Stories from everyday people who built healthier habits with our
+            dietitians.
           </p>
         </div>
         <StoryRail>{cards}</StoryRail>
@@ -90,7 +91,7 @@ export function HomeEnd() {
   return (
     <>
       <section className="h-founder">
-        <div className="h-frame">
+        <Reveal className="h-frame">
           <div>
             <h2>Meet Dietitian Pavani</h2>
             <p>
@@ -111,20 +112,22 @@ export function HomeEnd() {
             height={1200}
             alt="Pavani, founder of Heal2Fit"
           />
-        </div>
+        </Reveal>
       </section>
       <Stories />
-      <section className="h-frame h-section h-faq" id="questions">
-        <div>
-          <h2>Before you join</h2>
-          <a className="h-link" href="/faq/">
-            View all FAQs <Icon name="arrow" />
-          </a>
-        </div>
-        <FAQ items={pickFaq(content.homeFaqPreview)} />
+      <section className="h-frame h-section" id="questions">
+        <Reveal className="h-faq">
+          <div>
+            <h2>Before you join</h2>
+            <a className="h-link" href="/faq/">
+              View all FAQs <Icon name="arrow" />
+            </a>
+          </div>
+          <FAQ items={pickFaq(content.homeFaqPreview)} />
+        </Reveal>
       </section>
       <section className="h-invite">
-        <div className="h-frame h-section">
+        <Reveal className="h-frame h-section">
           <h2>
             Let’s talk about
             <br />
@@ -149,7 +152,7 @@ export function HomeEnd() {
               </a>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
     </>
   );

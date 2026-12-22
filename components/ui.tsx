@@ -123,8 +123,8 @@ export function Footer() {
           <div>
             <Logo />
             <p>
-              Heal2Fit helps you build a healthier relationship with food.
-              Our goal is to make balanced eating a natural part of your life.
+              Clinical dietitians helping you lose weight and feel better — 100%
+              online, worldwide.
             </p>
           </div>
           <div>

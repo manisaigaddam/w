@@ -1,13 +1,13 @@
-import { DM_Sans, Playfair_Display } from "next/font/google";
-export const heading = Playfair_Display({
+import { DM_Sans, Lora } from "next/font/google";
+export const heading = Lora({
   subsets: ["latin"],
-  weight: "700",
+  weight: ["400", "500", "600", "700"],
   variable: "--heading",
   display: "swap",
 });
 export const body = DM_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: ["400", "500", "600", "700"],
   variable: "--body",
   display: "swap",
 });

@@ -1,4 +1,4 @@
-/* Shared rhythm and colour for the homepage and footer */
+/* Shared rhythm, motion, and unified token usage for the homepage and footer */
 .h-frame {
   width: min(1184px, 100% - var(--g) * 2);
   margin-inline: auto;
@@ -8,14 +8,10 @@
 }
 .h-home,
 .h-footer {
-  --forest: #103f36;
-  --sage: #e6edde;
-  --paper: #fcfaf4;
-  --hair: #173e342d;
-  --soft: #4a5c56;
   color: var(--forest);
   background: var(--paper);
 }
+/* Dark theme homepage/footer overrides commented out — daylight palette locked.
 [data-theme="dark"] :is(.h-home, .h-footer) {
   --forest: #e7f3e8;
   --sage: #1e372e;
@@ -23,10 +19,27 @@
   --hair: #ffffff36;
   --soft: #bfd1c9;
 }
+*/
+/* Cross-browser progressive scroll reveal (safe with prefers-reduced-motion) */
+.h-reveal {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+}
+.h-reveal[data-reveal="pending"] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.h-reveal[data-reveal="shown"] {
+  opacity: 1;
+  transform: translateY(0);
+}
 .h-home h2 {
-  font-size: clamp(36px, 4vw, 58px);
-  line-height: 1.07;
-  letter-spacing: -0.05em;
+  font-size: clamp(34px, 3.85vw, 54px);
+  line-height: 1.09;
+  letter-spacing: -0.028em;
   font-weight: 500;
   color: inherit;
 }
@@ -50,26 +63,35 @@
   justify-content: center;
   font-size: 16px;
   line-height: 1.25;
-  font-weight: 650;
+  font-weight: 600;
 }
 .h-cta {
   border: 1px solid transparent;
-  border-radius: 9px;
+  border-radius: 999px;
   background: var(--forest);
   color: var(--paper);
-  padding: 15px 24px;
-  min-height: 52px;
+  padding: 14px 24px;
+  min-height: 50px;
   transition:
-    background-color 0.2s,
-    color 0.2s,
-    transform 0.2s;
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
 }
 .h-cta:hover {
-  background: #226954;
-  color: white;
+  background: var(--forest-hover);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(14, 59, 50, 0.16);
 }
 .h-cta:active {
   transform: scale(0.97);
+}
+.h-cta svg {
+  transition: transform var(--dur-mid) var(--ease-out);
+}
+.h-cta:hover svg {
+  transform: translateX(3px);
 }
 .h-cta.outline {
   border-color: var(--forest);
@@ -82,40 +104,43 @@
 }
 .h-link {
   margin-top: 24px;
-  padding-block: 10px;
-  border-bottom: 1px solid;
+  padding-block: 8px;
+  border-bottom: 1px solid currentColor;
+  transition: color var(--dur-fast) var(--ease-out);
 }
 .h-link svg {
-  transition: transform 0.24s;
+  transition: transform var(--dur-mid) var(--ease-out);
 }
 .h-link:hover svg {
   transform: translateX(4px);
 }
 
 .h-founder {
-  background: #113f36;
-  color: #fffaf1;
+  background: var(--forest);
+  color: var(--on-deep);
 }
 .h-founder .h-frame {
   display: grid;
-  grid-template-columns: 1.14fr 1fr;
+  grid-template-columns: 1.15fr 1fr;
   align-items: center;
   gap: 8%;
-  padding-block: clamp(40px, 5vw, 80px);
+  padding-block: clamp(48px, 5.6vw, 84px);
 }
 .h-founder h2 {
   max-width: 9em;
 }
 .h-founder p {
-  color: #edf2e9;
+  color: var(--on-deep-muted);
   margin-top: 18px;
   max-width: 44ch;
 }
 .h-founder img {
   width: 100%;
-  aspect-ratio: 1.2;
-  object-position: 50% 23%;
-  border-radius: 12px;
+  max-width: 440px;
+  justify-self: end;
+  aspect-ratio: 4 / 4.35;
+  object-position: 50% 18%;
+  border-radius: 16px;
 }
 .h-founder :focus-visible,
 .h-cover :focus-visible {
@@ -142,10 +167,14 @@
   border-top: 1px solid var(--hair);
 }
 .h-faq summary {
-  font-size: clamp(16px, 1.35vw, 20px);
-  font-weight: 550;
+  font-size: clamp(16px, 1.3vw, 19px);
+  font-weight: 500;
   min-height: 72px;
   line-height: 1.4;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.h-faq summary:hover {
+  color: var(--teal);
 }
 .h-faq details div {
   color: var(--soft);
@@ -163,12 +192,15 @@
   background:
     linear-gradient(currentColor, currentColor) center/100% 2px no-repeat,
     linear-gradient(currentColor, currentColor) center/2px 100% no-repeat;
-  transition: background-size 0.23s;
+  transition:
+    background-size var(--dur-mid) var(--ease-out),
+    transform var(--dur-mid) var(--ease-out);
 }
 .h-faq [open] summary:after {
   background-size:
     100% 2px,
     2px 0;
+  transform: rotate(180deg);
 }
 .h-invite {
   background: var(--sage);
@@ -183,6 +215,7 @@
 }
 .h-footer {
   background: var(--surface);
+  border-top: 1px solid var(--hair);
   padding: 64px 0 24px;
 }
 .h-columns {
@@ -192,10 +225,11 @@
 }
 .h-footer h3 {
   font:
-    650 16px/1.4 var(--body),
+    600 15px/1.4 var(--body),
     sans-serif;
   letter-spacing: 0;
   margin-bottom: 14px;
+  color: var(--forest);
 }
 .h-footer p {
   max-width: 26ch;
@@ -207,11 +241,31 @@
   text-wrap: balance;
 }
 .h-footer a {
-  font-weight: 450;
+  font-weight: 400;
   min-height: 34px;
   width: fit-content;
   max-width: 100%;
   color: inherit;
+  position: relative;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.h-footer a:not(.plate):not(.h-socials a):after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 5px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-mid) var(--ease-out);
+}
+.h-footer a:not(.plate):not(.h-socials a):hover {
+  color: var(--orange-text);
+}
+.h-footer a:not(.plate):not(.h-socials a):hover:after {
+  transform: scaleX(1);
 }
 .h-bottom {
   display: flex;
@@ -262,7 +316,9 @@
   }
   .h-founder img {
     grid-row: 1;
-    aspect-ratio: 1.25;
+    max-width: none;
+    justify-self: stretch;
+    aspect-ratio: 1;
   }
   .h-founder h2 {
     max-width: none;
@@ -310,71 +366,30 @@
     scroll-behavior: auto;
   }
   .h-home *,
-  .h-home *:after {
+  .h-home *:after,
+  .h-reveal,
+  header.site-header,
+  header.site-header * {
     animation: none !important;
     transition: none !important;
   }
-}
-/* The daylight header belongs only to the homepage. */
-body:has(.h-home) header {
-  background: #fcfaf4;
-  color: #133f35;
-}
-body:has(.h-home) header .plate img {
-  content: url("/logo.webp");
-  filter: none;
-}
-body:has(.h-home) header .pri {
-  background: #103f36;
-  color: white;
-  box-shadow: none;
-}
-body:has(.h-home) header .pri:hover {
-  background: #226954;
-}
-body:has(.h-home) header .bar {
-  max-width: 1184px;
-}
-body:has(.h-home) header :focus-visible {
-  outline-color: var(--teal);
-}
-body:has(.h-home) #nav.shown {
-  background: #fcfaf4;
-}
-body:has(.h-home) #nav.shown :is(a, button) {
-  border-color: #103f3621;
-}
-body:has(.h-home) header :is(#nav > a, .dropdown button, .iconButton):hover {
-  color: #a84700;
-}
-[data-theme="dark"] body:has(.h-home) header,
-[data-theme="dark"] body:has(.h-home) #nav.shown {
-  background: var(--bg);
-  color: var(--ink);
-}
-[data-theme="dark"] body:has(.h-home) header .plate img {
-  content: normal;
-  filter: brightness(1.45);
-}
-[data-theme="dark"] body:has(.h-home) header .pri {
-  background: var(--orange);
-  color: #16271d;
-}
-@media (min-width: 1024px) {
-  body:has(.h-home) header .bar {
-    width: min(1184px, 100% - var(--g) * 2);
-    min-height: 82px;
+  .h-reveal[data-reveal="pending"] {
+    opacity: 1;
+    transform: none;
   }
 }
+/* Unified daylight header styles live in globals.css; old homepage-only overrides removed. */
+/* Hero A: luminous atmospheric landscape canvas fading into alabaster cream */
 .h-cover {
   position: relative;
   isolation: isolate;
   display: grid;
   align-items: center;
   overflow: hidden;
-  background: #0b241c;
-  color: #fffcf5;
-  min-height: clamp(500px, 43vw, 790px);
+  background: var(--paper);
+  color: var(--forest);
+  min-height: clamp(540px, 49vw, 760px);
+  border-bottom: 1px solid var(--hair);
 }
 .h-cover > img,
 .h-cover:after {
@@ -385,117 +400,328 @@ body:has(.h-home) header :is(#nav > a, .dropdown button, .iconButton):hover {
   z-index: -2;
 }
 .h-cover > img {
-  object-position: 68% 26%;
-  animation: daybreak 1.35s cubic-bezier(0.2, 0.68, 0.27, 1);
+  object-fit: cover;
+  object-position: right 62%;
+  animation: daybreak 1.4s var(--ease-out);
 }
 .h-cover:after {
   content: "";
-  background: linear-gradient(90deg, #001a15a8, transparent 67%);
+  background:
+    linear-gradient(
+      90deg,
+      var(--paper) 0%,
+      rgba(250, 248, 243, 0.94) 36%,
+      rgba(250, 248, 243, 0.25) 62%,
+      transparent 82%
+    ),
+    linear-gradient(
+      to top,
+      var(--paper) 0%,
+      rgba(250, 248, 243, 0.72) 14%,
+      transparent 34%
+    ),
+    linear-gradient(
+      to bottom,
+      var(--paper) 0%,
+      rgba(250, 248, 243, 0.4) 8%,
+      transparent 20%
+    );
   z-index: -1;
 }
 @keyframes daybreak {
   from {
-    transform: scale(1.035);
+    transform: scale(1.03);
   }
 }
-.h-cover .h-frame {
-  padding-block: 76px;
-  animation: arrive 0.72s ease-out;
+.h-hero-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(34px, 5vw, 68px);
+  padding-block: clamp(52px, 6.2vw, 92px) clamp(26px, 3.2vw, 40px);
+  animation: arrive 0.75s var(--ease-out);
+}
+.h-hero-copy {
+  max-width: 610px;
 }
 @keyframes arrive {
   from {
-    transform: translateY(12px);
-    opacity: 0.45;
+    transform: translateY(14px);
+    opacity: 0;
   }
 }
+.h-eyebrow,
+.h-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--teal);
+}
+.h-eyebrow {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--hair);
+  margin-bottom: 22px;
+  box-shadow: 0 2px 10px rgba(14, 59, 50, 0.04);
+}
+.h-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+  color: var(--orange-text);
+  margin-bottom: 8px;
+}
 .h-cover h1 {
-  font: 500 clamp(60px, 5.65vw, 94px) / 1.02 var(--head);
-  letter-spacing: -0.052em;
+  font: 500 clamp(46px, 5.2vw, 78px) / 1.03 var(--head);
+  letter-spacing: -0.032em;
+  color: var(--forest);
 }
 .h-cover p {
-  margin-top: 22px;
-  color: #fff;
-  max-width: min(39ch, 49%);
-  font-size: clamp(17px, 1.46vw, 22px);
-  line-height: 1.48;
+  margin-top: 20px;
+  color: var(--soft);
+  max-width: 44ch;
+  font-size: clamp(17px, 1.38vw, 20px);
+  line-height: 1.54;
   text-wrap: pretty;
 }
-.h-cover .h-cta {
-  background: #ffa551;
-  color: #13291d;
+.h-hero-primary {
+  background: var(--forest);
+  color: #fff;
 }
-.h-cover .h-cta:hover {
-  background: #ffb977;
+.h-hero-primary:hover {
+  background: var(--forest-hover);
+  color: #fff;
 }
-.h-cover .h-link,
-.h-title .h-link {
-  margin: 0;
+.h-hero-secondary {
+  border-color: rgba(14, 59, 50, 0.28);
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--forest);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.h-hero-secondary:hover {
+  background: var(--surface);
+  border-color: var(--forest);
+  color: var(--forest);
 }
 .h-cover .h-buttons {
-  gap: 32px;
-  margin-top: 34px;
+  gap: 14px;
+  margin-top: 30px;
+}
+.h-hero-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  list-style: none;
+  padding: 20px 0 0;
+  margin: 0;
+  border-top: 1px solid rgba(14, 59, 50, 0.1);
+  color: var(--forest);
+  font-size: 14px;
+  font-weight: 500;
+}
+.h-hero-proof li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.h-hero-proof svg {
+  color: var(--teal);
+  flex: none;
 }
 .h-title {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-end;
   gap: 18px;
-  margin-bottom: 38px;
+  margin-bottom: 34px;
 }
-.h-programs {
+.h-title .h-link {
+  margin: 0;
+}
+.h-founder :focus-visible {
+  outline-color: #fff;
+}
+.h-cover :focus-visible {
+  outline-color: var(--teal);
+}
+/* Programs A: Asymmetric Bento Grid (1 wide flagship + 3 equal cards) */
+.h-bento {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 48px 26px;
+  gap: 22px;
 }
-.h-programs a {
+.h-bento-lead,
+.h-bento-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
-}
-.h-programs a > div {
   overflow: hidden;
-  border-radius: 12px;
-  background: var(--sage);
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  box-shadow: 0 2px 10px rgba(14, 59, 50, 0.03);
+  transition:
+    transform var(--dur-mid) var(--ease-out),
+    box-shadow var(--dur-mid) var(--ease-out),
+    border-color var(--dur-mid) var(--ease-out);
 }
-.h-programs img {
+.h-bento-lead:is(:hover, :focus-visible),
+.h-bento-card:is(:hover, :focus-visible) {
+  transform: translateY(-4px);
+  border-color: rgba(14, 59, 50, 0.24);
+  box-shadow: 0 18px 40px rgba(14, 59, 50, 0.09);
+}
+.h-bento-lead {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.02fr 1.18fr;
+  align-items: stretch;
+  background: linear-gradient(135deg, #fff 0%, #f8f6ef 100%);
+}
+.h-bento-art {
+  overflow: hidden;
+  background: var(--paper);
+}
+.h-bento-art img {
   width: 100%;
-  aspect-ratio: 1.42;
-  object-position: center 35%;
-  transition: transform 0.6s cubic-bezier(0.2, 0.6, 0.34, 1);
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s var(--ease-out);
 }
-.h-programs a:is(:hover, :focus-visible) img {
-  transform: scale(1.045);
+.h-bento-lead .h-bento-art {
+  min-height: 310px;
 }
-.h-programs h3 {
+.h-bento-card .h-bento-art {
+  aspect-ratio: 4 / 3;
+  border-bottom: 1px solid var(--hair);
+}
+.h-bento-lead:is(:hover, :focus-visible) .h-bento-art img,
+.h-bento-card:is(:hover, :focus-visible) .h-bento-art img {
+  transform: scale(1.04);
+}
+.h-bento-content {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 2.4vw, 38px);
+}
+.h-bento-card .h-bento-content {
+  flex: 1;
+  padding: 22px 24px 24px;
+}
+.h-bento-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 16px;
+}
+.h-bento-tag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--teal);
+  margin-bottom: 12px;
+}
+.h-bento-meta .h-bento-tag {
+  margin-bottom: 0;
+  background: var(--forest);
+  color: var(--on-deep);
+}
+.h-bento-stat {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(240, 124, 30, 0.12);
+  color: var(--orange-text);
+}
+.h-bento h3 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font: 550 clamp(23px, 2.1vw, 30px) / 1.22 var(--head);
-  margin: 20px 0 0;
+  gap: 10px;
+  font: 500 clamp(22px, 1.9vw, 27px) / 1.2 var(--head);
+  letter-spacing: -0.022em;
+  color: var(--forest);
 }
-.h-programs svg {
-  transform: rotate(-40deg);
-  transition: transform 0.3s;
+.h-bento-lead h3 {
+  font-size: clamp(28px, 2.7vw, 38px);
+  line-height: 1.12;
 }
-.h-programs a:is(:hover, :focus-visible) svg {
-  transform: translate(2px, -2px);
+.h-bento h3 svg {
+  flex: none;
+  color: var(--teal);
+  transform: rotate(-45deg);
+  transition: transform var(--dur-mid) var(--ease-out);
 }
-.h-programs p,
-.h-process p {
-  font-size: 16px;
-  line-height: 1.55;
+.h-bento-lead:is(:hover, :focus-visible) h3 svg,
+.h-bento-card:is(:hover, :focus-visible) h3 svg {
+  transform: rotate(-45deg) translateX(4px);
 }
-.h-programs p {
-  margin: 8px 0 14px;
+.h-bento p {
+  margin-top: 10px;
+  font-size: 15.5px;
+  line-height: 1.56;
+  color: var(--soft);
+  max-width: 44ch;
 }
-.h-programs a > span {
+.h-bento-lead p {
+  margin-top: 14px;
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.58;
+}
+.h-bento-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   margin-top: auto;
-  font-size: 14px;
-  font-weight: 650;
+  padding-top: 20px;
+  border-top: 1px solid var(--hair);
+}
+.h-bento-lead .h-bento-foot {
+  padding-top: 22px;
+  margin-top: 28px;
+}
+.h-bento-dur {
+  font-size: 13.5px;
+  font-weight: 600;
   color: var(--orange-text);
 }
-[data-theme="dark"] .h-programs a > span {
-  color: #ffb06b;
+.h-bento-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--forest);
+}
+.h-bento-more svg {
+  transition: transform var(--dur-mid) var(--ease-out);
+}
+.h-bento-lead:is(:hover, :focus-visible) .h-bento-more svg,
+.h-bento-card:is(:hover, :focus-visible) .h-bento-more svg {
+  transform: translateX(4px);
+}
+.h-process p {
+  font-size: 15.5px;
+  line-height: 1.55;
 }
 .h-why {
   background: var(--sage);
@@ -536,11 +762,15 @@ body:has(.h-home) header :is(#nav > a, .dropdown button, .iconButton):hover {
   align-items: center;
   justify-content: space-between;
   gap: 15px;
-  font-size: clamp(18px, 1.55vw, 23px);
-  font-weight: 550;
+  font-size: clamp(18px, 1.55vw, 22px);
+  font-weight: 500;
   line-height: 1.35;
   padding-block: 20px;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.h-options label:hover > span:first-of-type {
+  color: var(--teal);
 }
 .h-answer {
   display: grid;
@@ -646,14 +876,33 @@ body:has(.h-home) header :is(#nav > a, .dropdown button, .iconButton):hover {
 }
 @media (max-width: 1023px) {
   .h-cover h1 {
-    font-size: 5.95vw;
+    font-size: clamp(42px, 6vw, 60px);
   }
   .h-cover .h-buttons {
+    gap: 12px;
+  }
+  .h-bento {
+    grid-template-columns: repeat(2, 1fr);
     gap: 18px;
   }
-  .h-programs {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 36px 22px;
+  .h-bento-lead {
+    grid-template-columns: 1fr;
+  }
+  .h-bento-lead .h-bento-art {
+    order: -1;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+    border-bottom: 1px solid var(--hair);
+  }
+  .h-bento-card:last-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+  .h-bento-card:last-child .h-bento-art {
+    aspect-ratio: auto;
+    border-bottom: 0;
+    border-right: 1px solid var(--hair);
   }
   .h-process h3 {
     font-size: 19px;
@@ -674,43 +923,56 @@ body:has(.h-home) header :is(#nav > a, .dropdown button, .iconButton):hover {
 @media (max-width: 740px) {
   .h-cover {
     align-items: end;
-    min-height: clamp(556px, 135vw, 675px);
+    min-height: clamp(500px, 118vw, 620px);
   }
   .h-cover > img {
-    object-position: 79% 0;
-    height: 85%;
+    object-position: 86% 100%;
+    height: 100%;
+    opacity: 0.85;
   }
   .h-cover:after {
-    background: linear-gradient(
-      to top,
-      #081f19 15%,
-      #081f19df 32%,
-      #061d1775 56%,
-      transparent 74%
-    );
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(250, 248, 243, 0.9) 0%,
+        rgba(250, 248, 243, 0.72) 48%,
+        rgba(250, 248, 243, 0.25) 78%,
+        rgba(250, 248, 243, 0.92) 100%
+      );
   }
-  .h-cover .h-frame {
-    padding: 0 0 46px;
+  .h-hero-inner {
+    padding: 40px 0 28px;
+    gap: 28px;
+  }
+  .h-eyebrow {
+    font-size: 12px;
+    padding: 5px 12px;
+    margin-bottom: 16px;
   }
   .h-cover h1 {
-    font-size: clamp(40px, 10.6vw, 61px);
+    font-size: clamp(38px, 10.2vw, 54px);
   }
   .h-cover p {
-    max-width: 37ch;
+    max-width: 36ch;
     font-size: 16px;
-    margin-top: 15px;
+    margin-top: 14px;
   }
   .h-cover .h-buttons {
-    margin-top: 24px;
-    gap: 20px;
+    margin-top: 22px;
+    gap: 10px;
   }
-  .h-cover .h-link,
+  .h-hero-proof {
+    gap: 8px 18px;
+    font-size: 13px;
+    padding-top: 16px;
+  }
   .h-title .h-link {
     font-size: 14px;
   }
   .h-title {
     margin-bottom: 24px;
-    flex-wrap: wrap;
+    align-items: flex-start;
+    flex-direction: column;
     gap: 8px;
   }
   .h-title h2 {
@@ -721,14 +983,18 @@ body:has(.h-home) header :is(#nav > a, .dropdown button, .iconButton):hover {
   }
   .h-options {
     width: 100%;
-    position: relative;
   }
   .h-options h2 {
-    margin-bottom: calc(66vw - var(--g) * 1.32 + 48px);
-    font-size: 36px;
+    margin-bottom: 20px;
+    font-size: 34px;
+  }
+  .h-options-stage {
+    position: relative;
+    padding-top: calc(66% + 20px);
   }
   .h-options img {
-    top: 63px;
+    top: 0;
+    left: 0;
     width: 100%;
     height: auto;
     aspect-ratio: 1.515;
@@ -778,78 +1044,43 @@ body:has(.h-home) header :is(#nav > a, .dropdown button, .iconButton):hover {
     font-size: 16px;
   }
 }
-@media (max-width: 550px) {
-  .h-programs {
+@media (max-width: 680px) {
+  .h-bento {
     grid-template-columns: 1fr;
-    gap: 28px;
-  }
-  .h-programs a {
-    display: grid;
-    grid-template-columns: 32% 1fr;
-    gap: 6px 16px;
-  }
-  .h-programs a > div {
-    grid-row: 1/4;
-    position: relative;
-    min-height: 140px;
-  }
-  .h-programs img {
-    position: absolute;
-    inset: 0;
-    height: 100%;
-    object-position: 50% 40%;
-  }
-  .h-programs h3 {
-    margin: 4px 0 0;
-    font-size: 22px;
-  }
-  .h-programs p {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.45;
-  }
-  .h-programs a > span {
-    font-size: 13px;
-  }
-  .h-programs svg {
-    width: 18px;
-  }
-  .h-title {
-    display: contents;
-  }
-  #programs {
-    display: flex;
-    flex-direction: column;
-    gap: 26px;
-  }
-  .h-title .h-link {
-    order: 2;
-    align-self: flex-start;
-  }
-  .h-cover .h-buttons {
     gap: 16px;
   }
-  .h-cover .h-link {
-    gap: 4px;
+  .h-bento-card:last-child {
+    display: flex;
+    flex-direction: column;
+  }
+  .h-bento-card:last-child .h-bento-art {
+    aspect-ratio: 4 / 3;
+    border-right: 0;
+    border-bottom: 1px solid var(--hair);
+  }
+  .h-bento-content,
+  .h-bento-card .h-bento-content {
+    padding: 20px 20px 22px;
+  }
+  .h-bento-lead .h-bento-foot {
+    margin-top: 16px;
+    padding-top: 16px;
+  }
+  .h-title {
+    gap: 10px;
+  }
+  .h-cover .h-buttons {
+    gap: 10px;
   }
 }
 @media (max-width: 380px) {
-  .h-cover .h-link svg {
-    display: none;
-  }
-  .h-cover .h-link,
   .h-cover .h-cta {
-    font-size: 13px;
-  }
-  .h-cover .h-cta {
-    padding-inline: 10px;
-    gap: 5px;
+    font-size: 13.5px;
+    padding-inline: 14px;
+    gap: 6px;
   }
   .h-cover .h-buttons {
-    gap: 12px;
-  }
-  .h-programs a {
-    gap: 6px 12px;
+    gap: 8px;
   }
 }
 .h-options img {
@@ -958,7 +1189,8 @@ body:has(.h-home) header :is(#nav > a, .dropdown button, .iconButton):hover {
 .h-pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 3px;
+  gap: 2px;
+  background: var(--surface);
   border-radius: 21px 21px 0 0;
   overflow: hidden;
   flex: 1;
@@ -1025,19 +1257,21 @@ body:has(.h-home) header :is(#nav > a, .dropdown button, .iconButton):hover {
 }
 .h-track .h-review {
   justify-content: space-between;
-  background: #fcebd9;
-  box-shadow: none;
+  background: var(--surface-warm);
+  box-shadow: inset 0 0 0 1px var(--hair);
 }
+/* Dark theme review card override commented out.
 [data-theme="dark"] .h-track .h-review {
   background: #293e35;
 }
+*/
 .h-review > div {
   padding: var(--inset) var(--inset) 12px;
 }
 .h-review svg {
-  color: #ca652b;
+  color: var(--orange-text);
   transform-origin: bottom left;
-  transition: transform 0.4s;
+  transition: transform 0.4s var(--ease-out);
 }
 .h-review p {
   margin-top: clamp(16px, 1.6vw, 26px);
@@ -1157,7 +1391,7 @@ body:has(.h-home) header :is(#nav > a, .dropdown button, .iconButton):hover {
 }
 @keyframes story-time {
   from {
-    transform: scaleX(0.2);
+    transform: scaleX(0);
   }
 }
 @media (max-width: 1180px) {

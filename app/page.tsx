@@ -77,7 +77,7 @@ const stageCopy: Record<
     ],
     image: "/programs/card-diabetes.webp",
     imageAlt:
-      "Calm sunlit sage consultation corner with two cream chairs, a glass water carafe, and quiet botanical light",
+      "Clear glass water carafe beside a sage-and-cream ceramic tumbler, blank muted-forest linen logbook with brass pen, and olive sprig on warm travertine",
   },
 };
 
@@ -100,36 +100,73 @@ const featuredStages: ProgramStage[] = featuredSlugs
 
 const approachPillars = [
   {
-    key: "clinical",
-    title: "Clinical dietitians",
+    key: "personalised",
+    title: "Personalised",
     description:
-      "Condition cases are handled by M.Sc. Food & Nutrition dietitians following IDA guidelines.",
+      "Every plan adapts to your body, routine, preferences, and everyday home meals.",
   },
   {
-    key: "kitchen",
-    title: "Home-cooked food",
+    key: "clinical",
+    title: "Clinical expertise",
     description:
-      "Portioned around your everyday kitchen — rice, roti, and family dishes stay on the plate.",
+      "Guided by qualified M.Sc. dietitians following Indian Dietetic Association standards.",
   },
   {
     key: "natural",
-    title: "Zero supplements",
+    title: "All-natural care",
     description:
-      "No weight-loss pills, powders, or crash rules. Prescribed medicines stay with your doctor.",
+      "Zero weight-loss pills, powders, or crash diets — just balanced food you can enjoy.",
   },
   {
     key: "support",
-    title: "Built to last",
+    title: "Ongoing support",
     description:
-      "Live or recorded home yoga and workouts, shaped into habits you can keep past 90 days.",
+      "Live or recorded home yoga paired with weekly reviews and WhatsApp guidance.",
   },
 ] as const;
 
-const aboutCredentials = [
-  ["15+ years", "Clinical practice"],
-  ["M.Sc.", "Food & Nutrition"],
-  ["IDA guidelines", "Evidence-based care"],
-] as const;
+function ApproachIcon({
+  kind,
+}: {
+  kind: (typeof approachPillars)[number]["key"];
+}) {
+  return (
+    <svg
+      aria-hidden="true"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.65"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {kind === "personalised" && (
+        <>
+          <circle cx="9" cy="7" r="4" />
+          <path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2" />
+          <path d="m16 11 2 2 4-4" />
+        </>
+      )}
+      {kind === "clinical" && (
+        <>
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+          <path d="m9 12 2 2 4-4" />
+        </>
+      )}
+      {kind === "natural" && (
+        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10ZM2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+      )}
+      {kind === "support" && (
+        <>
+          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+          <path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66" />
+        </>
+      )}
+    </svg>
+  );
+}
 
 const process = [
   {
@@ -164,7 +201,7 @@ export default function Home() {
       <section className="h-hero-stage" aria-labelledby="hero-title">
         <div className="h-hero-bg" aria-hidden="true">
           <Image
-            src="/hero-studio.webp"
+            src="/hero-nutrition.webp"
             alt=""
             fill
             priority
@@ -197,55 +234,46 @@ export default function Home() {
           <div className="h-about-top">
             <div className="h-about-copy">
               <span className="h-kicker">About Heal2Fit</span>
-              <h2 id="about-title">Led by Dietitian Pavani.</h2>
+              <h2 id="about-title">Good health starts in your own kitchen.</h2>
               <p className="h-about-lead">
-                Our M.Sc. Food &amp; Nutrition team supports weight loss,
-                PCOD/PCOS, thyroid, diabetes, fertility, and pregnancy — 100%
-                online, alongside your doctor.
+                Heal2Fit is an online clinical nutrition practice founded by
+                Dietitian Pavani (M.Sc. Food &amp; Nutrition). After
+                transforming her own health from 102 kg to 63 kg through
+                balanced everyday meals, she built a dedicated team to help
+                women and men build lasting habits — without pills or crash
+                diets.
               </p>
-              <p className="h-about-story">
-                After losing 39 kg herself (102 to 63 kg) with regular home
-                food, Pavani built Heal2Fit around steady habits you can
-                actually live with. Results vary from person to person.
-              </p>
-              <dl
-                className="h-about-creds"
-                aria-label="Qualifications and experience"
-              >
-                {aboutCredentials.map(([value, label]) => (
-                  <div key={value}>
-                    <dt>{value}</dt>
-                    <dd>{label}</dd>
-                  </div>
-                ))}
-              </dl>
               <a href="/about/" className="h-cta h-about-cta">
-                Meet Pavani &amp; the team <Icon name="arrow" size={16} />
+                Learn more about us <Icon name="arrow" size={16} />
               </a>
             </div>
 
             <figure className="h-about-visual">
-              <div className="h-about-arch">
-                <div className="h-about-frame">
-                  <Image
-                    src="/pavani-seated.webp"
-                    width={900}
-                    height={1125}
-                    alt="Dietitian Pavani, founder of Heal2Fit, seated in an emerald armchair"
-                    sizes="(max-width: 899px) 340px, 420px"
-                  />
+              <div className="h-about-card">
+                <Image
+                  src="/pavani-seated.webp"
+                  width={900}
+                  height={1125}
+                  alt="Dietitian Pavani, founder of Heal2Fit, seated in an emerald armchair"
+                  sizes="(max-width: 899px) 360px, 430px"
+                />
+                <div className="h-about-exp" aria-label="15 plus years of clinical experience">
+                  <strong>15+ years</strong>
+                  <span>Clinical experience</span>
                 </div>
               </div>
               <figcaption>
-                Founder &amp; Lead Dietitian · Hyderabad, Telangana
+                Dietitian Pavani · Founder &amp; Lead Dietitian
               </figcaption>
             </figure>
           </div>
 
-          <ul className="h-about-ledger" aria-label="Why Heal2Fit">
+          <ul className="h-about-grid" aria-label="Why Heal2Fit">
             {approachPillars.map((pillar) => (
               <li key={pillar.key} className="h-about-pillar">
-                <span className="h-about-rule" aria-hidden="true" />
+                <span className="h-about-pillar-icon" aria-hidden="true">
+                  <ApproachIcon kind={pillar.key} />
+                </span>
                 <h3>{pillar.title}</h3>
                 <p>{pillar.description}</p>
               </li>

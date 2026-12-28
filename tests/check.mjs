@@ -200,6 +200,8 @@ try {
       .count(),
     0,
   );
+  assert.equal(await page.locator(".h-about-creds").count(), 0);
+  assert.equal(await page.locator(".h-about-exp").count(), 1);
   assert.equal(await page.locator("#about .h-about-pillar").count(), 4);
   const homeSectionIds = await page
     .locator("main .h-home > section")

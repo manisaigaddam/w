@@ -1,16 +1,19 @@
-/* Heal2Fit design tokens — single unified daylight palette & motion system. */
+/* Heal2Fit design tokens — Maya Reed editorial rhythm paired with Heal2Fit green + orange identity. */
 :root{
- --bg:#FAF8F3; --paper:#FAF8F3; --surface:#FFFFFF; --surface-warm:#F4EFE4;
- --ink:#182420; --muted:#4A5C56; --soft:#4A5C56;
- --line:rgba(14,59,50,0.14); --hair:rgba(14,59,50,0.14);
- --forest:#0E3B32; --deep:#0E3B32; --forest-hover:#1B5E4F; --teal:#14594B;
- --leaf:#2E7D3A; --lime:#8BC34A;
- --tint:#E7EFE6; --sage:#E7EFE6;
- --orange:#F07C1E; --orange-hover:#FF943D; --orange-text:#A94900;
- --on-deep:#F2F6F1; --on-deep-muted:#CBE0D5;
- --wa:#1B6B4F; --wa-hover:#14543D;
- --radius-card:18px; --radius-pill:999px; --radius-hero:32px;
- --font-body:'DM Sans',system-ui,sans-serif; --font-head:'Lora',Georgia,serif;
+ --bg:#F6F7F2; --paper:#F6F7F2; --surface:#FFFFFF; --surface-soft:#E4EBDD; --surface-warm:#F4EFE4;
+ --ink:#15251C; --ink-soft:#26352C; --muted:#3E4B43; --soft:#3E4B43;
+ --line:rgba(21,37,28,0.14); --hair:rgba(21,37,28,0.14); --line-strong:rgba(21,37,28,0.28);
+ --forest:#1E4D3A; --deep:#1E4D3A; --forest-hover:#15382A; --teal:#1E4D3A;
+ --leaf:#2E7D3A; --lime:#D8EE83; --live:#3F9A5B;
+ --tint:#E4EBDD; --sage:#E4EBDD;
+ --orange:#F58220; --orange-hover:#FF9436; --orange-soft:#FFE5CC; --orange-text:#A94900;
+ --on-deep:#F6F7F2; --on-deep-muted:rgba(246,247,242,0.82);
+ --wa:#1E4D3A; --wa-hover:#15382A;
+ --container:1280px; --pad-x:clamp(20px,4.2vw,60px);
+ --radius-card:20px; --radius-pill:999px; --radius-hero:25px;
+ --font-head:'Schibsted Grotesk',system-ui,sans-serif;
+ --font-accent:'Castoro',Georgia,serif;
+ --font-body:'Inter',system-ui,sans-serif;
  --ease-out:cubic-bezier(0.22,1,0.36,1);
  --dur-fast:180ms; --dur-mid:280ms; --dur-slow:560ms;
 }
@@ -20,4 +23,3 @@
  --teal:#7FD1B4; --deep:#0A352D; --orange-text:#FFB06B; --tint:#17302A;
 }
 */
-/* Contrast ratios (WCAG AA needs 4.5): ink on cream 14.9, forest on cream 11.7, teal on cream 7.6, muted on cream 6.5, ink on orange button 6.7, burnt orange on cream 5.4, on-deep on forest 11.2 */

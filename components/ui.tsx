@@ -4,6 +4,7 @@ import { programs, programPath, Program, request, chat } from "@/app/data";
 import { config as site } from "@/site.config";
 import { Icon } from "./icon";
 import { Carousel } from "./client";
+import { FooterWordmark } from "./footer-wordmark";
 import { Button } from "./ui/button";
 import clients from "@/content/clients.json";
 const { reviews, stories } = clients;
@@ -131,7 +132,7 @@ export function Footer() {
             <h3>Explore</h3>
             <a href="/about/">About us</a>
             <a href="/#how">How it works</a>
-            {site.media && <a href="/#reviews">Client stories</a>}
+            {site.media && <a href="/#reviews">Client reviews</a>}
             <a href="/faq/">FAQs</a>
             <a href="/contact/">Contact us</a>
           </div>
@@ -169,6 +170,9 @@ export function Footer() {
           <a href="/terms/#refund">Refund Policy</a>
         </div>
       </div>
+      <div className="h-frame">
+        <FooterWordmark />
+      </div>
     </footer>
   );
 }
@@ -192,7 +196,7 @@ export function Actions({ p, explore }: { p?: Program; explore?: boolean }) {
 }
 export function Close({ p, title }: { p?: Program; title?: string }) {
   return (
-    <section className="deep end">
+    <section className="tint end">
       <div className="wrap split">
         <div>
           <h2>
@@ -220,9 +224,7 @@ export function Hero({
   styleName?: string;
 }) {
   return (
-    <section className={"hero deep " + styleName}>
-      <div className="glow" />
-      <div className="glow second" />
+    <section className={"hero " + styleName}>
       <div className="wrap relative">{children}</div>
     </section>
   );

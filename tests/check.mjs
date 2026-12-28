@@ -143,7 +143,7 @@ try {
           await page.locator(".h-programs [data-program]").count(),
           4,
         );
-        assert.equal(await page.locator(".h-faq details").count(), 6);
+        assert.equal(await page.locator(".h-faq-item").count(), 6);
         assert.equal(
           await page.locator(".h-columns > :last-child .h-socials svg").count(),
           4,
@@ -193,71 +193,102 @@ try {
   await page.getByRole("link", { name: "Explore Programs" }).click();
   await page.waitForURL(base + "/programs/");
   await page.goto(base + "/");
-  await page.locator(".h-options label").nth(2).click();
-  assert(await page.locator(".h-options input").nth(2).isChecked());
+  assert.equal(await page.locator(".h-hero-stage").count(), 1);
   assert.equal(
     await page
-      .locator(".h-options img")
-      .nth(2)
-      .evaluate((el) => getComputedStyle(el).opacity),
-    "1",
+      .locator(".h-live-pill,.h-hero-stats,.h-ticker,#why,.h-founder,.h-hero-rail")
+      .count(),
+    0,
   );
+  assert.equal(await page.locator("#about .h-about-pillar").count(), 4);
+  const homeSectionIds = await page
+    .locator("main .h-home > section")
+    .evaluateAll((els) => els.map((e) => e.id || e.className.split(" ")[0]));
+  assert.equal(homeSectionIds[0], "h-hero-stage");
+  assert.equal(homeSectionIds[1], "about");
+  assert.equal(homeSectionIds[2], "programs");
+  assert.equal(homeSectionIds[3], "how");
+  assert.equal(homeSectionIds[4], "reviews");
+  assert.equal(homeSectionIds[5], "questions");
   if (await page.locator("#reviews").count()) {
-    const { stories, reviews } = JSON.parse(
+    const { homeReviews } = JSON.parse(
       fs.readFileSync("content/clients.json"),
     );
-    assert.equal(await page.locator(".h-gallery").count(), 1);
-    assert.equal(await page.locator(".h-track figure").count(), stories.length);
-    assert.equal(
-      await page.locator(".h-track > blockquote").count(),
-      reviews.filter((r) => !r[3]).length,
+    await page.setViewportSize({ width: 1280, height: 850 });
+    await page.waitForFunction(
+      () => document.querySelectorAll(".h-tcar-card").length === 3,
     );
-    assert.equal(
-      await page.locator(".h-track figure img").count(),
-      2 * stories.length,
-    );
-    for (const [i, [name, start, end]] of stories.entries()) {
-      const card = page
-        .locator(".h-comparison")
-        .filter({ has: page.locator('[data-pair="' + i + '"]') });
-      assert.deepEqual(
-        await card.locator(".h-photo strong").allTextContents(),
-        [start + " kg", end + " kg"],
-      );
-      assert.equal(
-        await card.locator("figcaption small").textContent(),
-        start - end + " kg lost in 3 months",
-      );
-      assert((await card.locator("figcaption").textContent()).includes(name));
-      assert.equal(
-        await card.locator("button, a, dialog, blockquote").count(),
-        0,
-      );
+    assert.equal(await page.locator(".h-tcar").count(), 1);
+    assert.equal(await page.locator("#programs img").count(), 4);
+    assert.equal(await page.locator("#reviews img").count(), 0);
+    assert.equal(await page.locator("#reviews .h-comparison").count(), 0);
+    assert.equal(await page.locator("#reviews small").count(), 0);
+    assert.equal(await page.locator(".h-tcar-count").count(), 0);
+    assert.equal(await page.locator(".h-tcar-note").count(), 0);
+    assert.equal(await page.locator(".h-tcar-dots").count(), 0);
+    assert.equal(await page.locator(".h-tcar-mark").count(), 3);
+    assert.equal(await page.locator(".h-tcar-head .h-tcar-btn").count(), 2);
+    assert.equal(await page.locator(".h-tcar-card").count(), 3);
+    // Ensure programs have ZERO vertical bounce and fit cleanly across 1024, 1280, 1440, 1920
+    for (const vw of [1024, 1280, 1440, 1920]) {
+      await page.setViewportSize({ width: vw, height: 900 });
+      const baseH = await page.locator(".h-stage-row").evaluate((r) => Math.round(r.getBoundingClientRect().height));
+      for (let i = 0; i < 4; i++) {
+        await page.locator(".h-stage-photo").nth(i).click();
+        const result = await page.locator(".h-stage-col").nth(i).evaluate((col) => {
+          const row = col.closest(".h-stage-row").getBoundingClientRect();
+          const cr = col.getBoundingClientRect();
+          const btn = col.querySelector(".h-stage-link").getBoundingClientRect();
+          return {
+            rowH: Math.round(row.height),
+            fits: btn.bottom <= cr.bottom - 10 && col.scrollHeight <= col.clientHeight + 1,
+          };
+        });
+        assert.equal(result.rowH, baseH, `row height jumped at ${vw}px i=${i}`);
+        assert(result.fits, `program ${i} clipped at ${vw}px`);
+      }
     }
+    await page.setViewportSize({ width: 1280, height: 850 });
+    const h1 = await page
+      .locator(".h-tcar-card")
+      .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)));
     assert.deepEqual(
-      await page.locator(".h-review cite small").allTextContents(),
-      reviews.filter((r) => !r[3]).map((r) => r[2]),
+      await page.locator(".h-tcar-name").allTextContents(),
+      homeReviews.slice(0, 3).map((r) => r.name),
     );
-    const homeUrl = page.url();
-    await page.locator(".h-comparison").first().click();
-    assert.equal(page.url(), homeUrl);
-    assert.equal(await page.locator("dialog[open]").count(), 0);
-    assert.equal(await page.locator(".h-pause").count(), 0);
-    await page.getByRole("button", { name: "Next story" }).click();
-    await page.waitForFunction(
-      () => document.querySelector(".h-track").scrollLeft > 0,
+    await page.getByRole("button", { name: "Next reviews" }).click();
+    const h2 = await page
+      .locator(".h-tcar-card")
+      .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)));
+    assert.deepEqual(h2, h1);
+    assert.deepEqual(
+      await page.locator(".h-tcar-name").allTextContents(),
+      homeReviews.slice(3, 6).map((r) => r.name),
     );
-    await page.getByRole("button", { name: "Previous story" }).click();
-    await page.waitForFunction(
-      () => document.querySelector(".h-track").scrollLeft === 0,
+    await page.getByRole("button", { name: "Previous reviews" }).click();
+    assert.deepEqual(
+      await page.locator(".h-tcar-name").allTextContents(),
+      homeReviews.slice(0, 3).map((r) => r.name),
+    );
+    await page.getByRole("button", { name: "Previous reviews" }).click();
+    const h3 = await page
+      .locator(".h-tcar-card")
+      .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)));
+    assert.deepEqual(h3, h1);
+    assert.deepEqual(
+      await page.locator(".h-tcar-name").allTextContents(),
+      homeReviews.slice(6, 9).map((r) => r.name),
     );
   }
-  await page.locator(".h-faq summary").first().click();
-  assert(
-    await page
-      .locator(".h-faq details")
-      .first()
-      .evaluate((el) => el.open),
+  await page.locator(".h-faq-trigger").first().click();
+  assert.equal(
+    await page.locator(".h-faq-trigger").first().getAttribute("aria-expanded"),
+    "true",
+  );
+  await page.locator(".h-faq-trigger").first().click();
+  assert.equal(
+    await page.locator(".h-faq-trigger").first().getAttribute("aria-expanded"),
+    "false",
   );
   await page.locator(".h-title .h-link").click();
   await page.waitForURL(base + "/programs/");
@@ -266,6 +297,7 @@ try {
     programs.length,
   );
   await page.goto(base + "/");
+  await page.setViewportSize({ width: 375, height: 850 });
   const lines = page.locator(".menuLines span");
   assert.equal(await lines.count(), 3);
   assert(
@@ -278,12 +310,23 @@ try {
     await lines.nth(1).evaluate((el) => getComputedStyle(el).opacity),
     "0",
   );
-  assert(await page.locator("#nav").isVisible());
-  await page.getByRole("button", { name: "Programs", exact: true }).click();
+  assert.equal(await page.locator("#nav").getAttribute("data-open"), "true");
+  assert(
+    await page.locator(".drop-row > a").getAttribute("href") === "/programs/",
+  );
+  assert(await page.locator(".nav-contact").isVisible());
+  await page.getByRole("button", { name: "Toggle programs menu" }).click();
+  assert.equal(
+    await page.locator(".options-shell").getAttribute("data-open"),
+    "true",
+  );
   await page.keyboard.press("Escape");
-  assert.equal(await page.locator(".options").count(), 0);
+  assert.equal(
+    await page.locator(".options-shell").getAttribute("data-open"),
+    "false",
+  );
   await page.keyboard.press("Escape");
-  assert(await page.locator("#nav").isHidden());
+  assert.equal(await page.locator("#nav").getAttribute("data-open"), "false");
   assert.equal(
     await lines.nth(1).evaluate((el) => getComputedStyle(el).opacity),
     "1",

@@ -1,4 +1,4 @@
-import { body, heading } from "site-fonts";
+import { accent, body, heading } from "site-fonts";
 import { config as site } from "@/site.config";
 import { Navigation } from "@/components/client";
 import { Footer, Logo } from "@/components/ui";
@@ -34,7 +34,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={body.variable + " " + heading.variable}
+      className={body.variable + " " + heading.variable + " " + accent.variable}
     >
       <head>
         {/* Light/dark theme script commented out intentionally.

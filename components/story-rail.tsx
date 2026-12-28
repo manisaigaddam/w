@@ -3,6 +3,9 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Icon } from "./icon";
 
+const AUTO_INTERVAL_MS = 3200;
+const RESUME_AFTER_MS = 7000;
+
 function stride(track: HTMLDivElement) {
   return (
     track.children[1].getBoundingClientRect().left -
@@ -12,7 +15,7 @@ function stride(track: HTMLDivElement) {
 
 export function StoryRail({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
-  const forward = useRef(true);
+  const resumeTimer = useRef<number | null>(null);
   const drag = useRef<{ x: number; offset: number; index: number } | null>(
     null,
   );
@@ -23,6 +26,25 @@ export function StoryRail({ children }: { children: ReactNode }) {
   const [hover, setHover] = useState(false);
   const [reduced, setReduced] = useState(true);
 
+  function pauseTemporarily() {
+    setPaused(true);
+    if (resumeTimer.current !== null) {
+      window.clearTimeout(resumeTimer.current);
+    }
+    resumeTimer.current = window.setTimeout(() => {
+      setPaused(false);
+      resumeTimer.current = null;
+    }, RESUME_AFTER_MS);
+  }
+
+  useEffect(() => {
+    return () => {
+      if (resumeTimer.current !== null) {
+        window.clearTimeout(resumeTimer.current);
+      }
+    };
+  }, []);
+
   useEffect(() => {
     const el = ref.current!;
     if (el.children.length < 2) return;
@@ -31,14 +53,14 @@ export function StoryRail({ children }: { children: ReactNode }) {
     const measure = () => {
       const width = stride(el);
       if (!width) return;
-      const end = Math.round((el.scrollWidth - el.clientWidth) / width);
+      const end = Math.max(0, Math.round((el.scrollWidth - el.clientWidth) / width));
       setLast(end);
       setCurrent(Math.max(0, Math.min(end, Math.round(el.scrollLeft / width))));
     };
     const resize = new ResizeObserver(measure);
     const observer = new IntersectionObserver(
-      ([entry]) => setVisible(entry.intersectionRatio >= 0.45),
-      { threshold: 0.45 },
+      ([entry]) => setVisible(entry.isIntersecting),
+      { threshold: 0.15 },
     );
     updateMotion();
     measure();
@@ -63,15 +85,13 @@ export function StoryRail({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!running) return;
     const timer = window.setTimeout(() => {
-      if (current === last) forward.current = false;
-      if (current === 0) forward.current = true;
-      go(current + (forward.current ? 1 : -1));
-    }, 5500);
+      go(current >= last ? 0 : current + 1);
+    }, AUTO_INTERVAL_MS);
     return () => window.clearTimeout(timer);
   }, [current, last, running]);
 
   function choose(index: number) {
-    setPaused(true);
+    pauseTemporarily();
     go(Math.min(last, Math.max(0, index)));
   }
 
@@ -84,7 +104,7 @@ export function StoryRail({ children }: { children: ReactNode }) {
       data-running={running}
       onPointerEnter={(e) => setHover(e.pointerType === "mouse")}
       onPointerLeave={() => setHover(false)}
-      onFocusCapture={() => setPaused(true)}
+      onFocusCapture={pauseTemporarily}
     >
       <div
         className="h-track"
@@ -108,7 +128,7 @@ export function StoryRail({ children }: { children: ReactNode }) {
             if (Math.abs(e.clientX - start.x) < 6) return;
             el.setPointerCapture(e.pointerId);
             el.dataset.dragging = "true";
-            setPaused(true);
+            pauseTemporarily();
           }
           el.scrollLeft = start.offset + start.x - e.clientX;
         }}
@@ -127,9 +147,9 @@ export function StoryRail({ children }: { children: ReactNode }) {
           drag.current = null;
           delete e.currentTarget.dataset.dragging;
         }}
-        onTouchMove={() => setPaused(true)}
+        onTouchMove={pauseTemporarily}
         onWheel={(e) => {
-          if (e.deltaX) setPaused(true);
+          if (e.deltaX) pauseTemporarily();
         }}
         onKeyDown={(e) => {
           if (e.key === "ArrowLeft" || e.key === "ArrowRight") {

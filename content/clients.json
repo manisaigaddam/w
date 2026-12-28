@@ -22,6 +22,44 @@
       "2 weeks into the program"
     ]
   ],
+  "homeReviews": [
+    {
+      "name": "Monika",
+      "quote": "Really enjoying the diet with home-based ingredients and food. Thank you so much for guiding me."
+    },
+    {
+      "name": "Gousia",
+      "quote": "I lost almost 8 kg in 3 months, and these 3 months have changed my lifestyle and the way I eat food. My husband lost 12–13 kg too — his cravings stopped completely."
+    },
+    {
+      "name": "Lakshmi Pujitha",
+      "quote": "Being a thyroid patient, losing weight felt very difficult. With your guidance I lost 5 kg with great inch loss, and your diet plan was very easy to follow."
+    },
+    {
+      "name": "Pranavi",
+      "quote": "I lost 4 kg in one month and really enjoyed the sessions. You made me realise that meals don't have to be complicated — they can be easy and fast."
+    },
+    {
+      "name": "Bindu",
+      "quote": "I am very happy with your comfortable meal plan. Thank you so much."
+    },
+    {
+      "name": "Radhika",
+      "quote": "I changed my discipline around food habits — eating a healthy diet and exercising regularly. It has been an amazing change in myself."
+    },
+    {
+      "name": "Anu Mercy",
+      "quote": "I feel very good about your services and can see changes in my body. On days I can't work out, Vidya keeps me motivated and focused on eating right."
+    },
+    {
+      "name": "Mahesh",
+      "quote": "Your diet is excellent — even including rice. Thank you madam for guiding me all the way; your motivation and mental support helped me a lot."
+    },
+    {
+      "name": "Koushik",
+      "quote": "I started the diet around two weeks back and I can already see a lot of difference in myself."
+    }
+  ],
   "storyProgram": { "slug": "weight-loss", "days": 90 },
   "stories": [
     [

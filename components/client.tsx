@@ -41,10 +41,28 @@ export function Navigation({ logo }: { logo: ReactNode }) {
   }
   useEffect(() => () => cancelClose(), []);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
-    onScroll();
+    let raf = 0;
+    let currentScrolled = false;
+    const sync = () => {
+      raf = 0;
+      const y = window.scrollY;
+      // Hysteresis prevents rapid flicker around the threshold during fast scrolling.
+      const next = currentScrolled ? y > 12 : y > 40;
+      if (next !== currentScrolled) {
+        currentScrolled = next;
+        setScrolled(next);
+      }
+    };
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(sync);
+    };
+    currentScrolled = window.scrollY > 40;
+    setScrolled(currentScrolled);
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
   }, []);
   useEffect(() => {
     function click(e: MouseEvent) {
@@ -116,7 +134,10 @@ export function Navigation({ logo }: { logo: ReactNode }) {
           }
         }}
       >
-        <div className="wrap bar flex items-center justify-between">
+        <div
+          className="bar flex items-center justify-between"
+          data-open={open ? "true" : "false"}
+        >
           {logo}
           <div className="tools flex items-center">
             <Button asChild>
@@ -156,64 +177,130 @@ export function Navigation({ logo }: { logo: ReactNode }) {
               </span>
             </Button>
           </div>
-          <nav id="nav" className={open ? "shown" : ""} aria-label="Main">
-            {link("Home", "/")}
-            <div
-              className="dropdown"
-              onPointerEnter={(e) => {
-                if (e.pointerType === "mouse" && isDesktopHover()) {
-                  cancelClose();
-                  setDrop(true);
-                }
-              }}
-              onPointerLeave={(e) => {
-                if (e.pointerType === "mouse" && isDesktopHover()) {
-                  scheduleClose();
-                }
-              }}
-              onBlur={(e) => {
-                if (!e.currentTarget.contains(e.relatedTarget)) setDrop(false);
-              }}
-            >
-              <button
-                ref={trigger}
-                className={path.startsWith("/programs") ? "active" : ""}
-                aria-expanded={drop}
-                onClick={() => {
-                  cancelClose();
-                  setDrop(!drop);
-                }}
-              >
-                Programs <Icon name="down" size={16} />
-              </button>
-              {drop && (
-                <div className="options">
-                  {link("All programs", "/programs/")}
-                  {programs.map((p) => (
-                    <a key={p.slug} href={programPath(p)}>
-                      <Icon name={p.icon} />
-                      {p.name}
+          <nav
+            id="nav"
+            className={open ? "shown" : ""}
+            data-open={open ? "true" : "false"}
+            aria-label="Main"
+          >
+            <div className="nav-inner">
+              <div className="nav-links">
+                {link("Home", "/")}
+                <div
+                  className="dropdown"
+                  data-open={drop ? "true" : "false"}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType === "mouse" && isDesktopHover()) {
+                      cancelClose();
+                      setDrop(true);
+                    }
+                  }}
+                  onPointerLeave={(e) => {
+                    if (e.pointerType === "mouse" && isDesktopHover()) {
+                      scheduleClose();
+                    }
+                  }}
+                  onBlur={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget))
+                      setDrop(false);
+                  }}
+                >
+                  <div className="drop-row">
+                    <a
+                      href="/programs/"
+                      aria-current={path === "/programs/" ? "page" : undefined}
+                      className={
+                        path.startsWith("/programs") ? "active" : undefined
+                      }
+                      onKeyDown={(e) => {
+                        if (e.key === "ArrowDown") {
+                          e.preventDefault();
+                          cancelClose();
+                          setDrop(true);
+                        }
+                      }}
+                    >
+                      Programs
                     </a>
-                  ))}
+                    <button
+                      type="button"
+                      ref={trigger}
+                      className="drop-toggle"
+                      aria-label="Toggle programs menu"
+                      aria-expanded={drop}
+                      aria-controls="programs-menu"
+                      onClick={() => {
+                        cancelClose();
+                        setDrop(!drop);
+                      }}
+                    >
+                      <Icon name="down" size={16} />
+                    </button>
+                  </div>
+                  <div
+                    id="programs-menu"
+                    className="options-shell"
+                    data-open={drop ? "true" : "false"}
+                    aria-hidden={!drop}
+                  >
+                    <div className="options">
+                      <a
+                        href="/programs/"
+                        tabIndex={drop ? undefined : -1}
+                        aria-current={
+                          path === "/programs/" ? "page" : undefined
+                        }
+                      >
+                        All programs
+                      </a>
+                      {programs.map((p) => (
+                        <a
+                          key={p.slug}
+                          href={programPath(p)}
+                          tabIndex={drop ? undefined : -1}
+                          aria-current={
+                            path === programPath(p) ? "page" : undefined
+                          }
+                        >
+                          <Icon name={p.icon} />
+                          {p.name}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
                 </div>
-              )}
+                {link("About", "/about/")}
+                {link("FAQ", "/faq/")}
+                {link("Contact", "/contact/")}
+              </div>
+              <div className="nav-contact">
+                <div className="nav-contact-actions">
+                  <a
+                    href={chat(current)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Icon name="chat" size={17} /> WhatsApp
+                  </a>
+                  <a href={"tel:" + site.phonesE164[0]}>
+                    <Icon name="call" size={17} /> Call
+                  </a>
+                </div>
+                <p>Mon–Sat, 9:00 am – 5:30 pm IST</p>
+              </div>
             </div>
-            {link("About", "/about/")}
-            {link("FAQ", "/faq/")}
-            {link("Contact", "/contact/")}
           </nav>
         </div>
       </header>
-      {open && (
-        <div
-          className="nav-backdrop"
-          aria-hidden="true"
-          onClick={() => {
-            setOpen(false);
-            setDrop(false);
-          }}
-        />
-      )}
+      <div
+        className="nav-backdrop"
+        data-open={open ? "true" : "false"}
+        aria-hidden="true"
+        onClick={() => {
+          setOpen(false);
+          setDrop(false);
+        }}
+      />
       <a
         className="whatsapp"
         href={chat(current)}
